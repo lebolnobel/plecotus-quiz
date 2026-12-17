@@ -47,18 +47,18 @@ Make sure you have Node.js version `22.x` (or later).
 
 How to use the project locally:
 
-1. Clone the repo  
+1. Clone the repo
 ```git clone https://github.com/lebolnobel/plecotus-quiz.git```
-2. Install NPM packages  
+2. Install NPM packages
 ```npm install```
-3. Run  
+3. Run
 ```npm run dev```
 
 ## Contributing
 
 Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are greatly appreciated.
 
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement". 
+If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
 
 * Fork the Project
 * Create your Feature Branch (git checkout -b feature/AmazingFeature)
