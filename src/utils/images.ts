@@ -533,8 +533,8 @@ export const images: Array<ImageType> = [
     place: undefined,
   },
   {
-    speciesId: SP.Rh,
-    title: 'Rh',
+    speciesId: SP.Rf,
+    title: 'Rf',
     url: './assets/img/species/2321181688_e356bbfcbf_k.jpg',
     authorId: 4,
     place: undefined,
