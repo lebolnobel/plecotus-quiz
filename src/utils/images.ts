@@ -794,6 +794,10 @@ type AuthorType = {
 };
 
 export const authors: { [key: number]: AuthorType } = {
+  0: {
+    name: '-',
+    firstname: '',
+  },
   1: {
     name: 'Lebon',
     firstname: 'Lionel',
