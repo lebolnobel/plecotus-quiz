@@ -25,7 +25,7 @@ const Home = (): React.ReactNode => {
             <FormattedMessage id="natagora.plecotus" />
           </figcaption>
         </figure>
-        <div className="flex-auto px-6">
+        <div className="flex-auto md:px-6">
           <div className="flex flex-wrap">
             <h3 className="flex-auto text-2xl font-medium text-slate-900 mb-2 uppercase">
               <FormattedMessage id="home.welcome" />
@@ -48,10 +48,10 @@ const Home = (): React.ReactNode => {
             </div>
           </div>
 
-          <div className="pb-6 mb-6 border-b border-slate-200"></div>
+          <div className="pb-6 mb-6 md:border-b md:border-slate-200"></div>
 
-          <div className="flex space-x-4 text-base font-medium">
-            <div className="flex-auto flex space-x-4">
+          <div className="flex flex-col items-start gap-4 text-base font-medium md:flex-row">
+            <div className="flex-auto flex flex-col items-start gap-4 md:flex-row">
               <NavLink
                 className="px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
                 title={intl.formatMessage({ id: 'action.launch' })}

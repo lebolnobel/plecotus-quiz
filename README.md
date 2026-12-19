@@ -1,5 +1,10 @@
 # Plecotus-quiz
 
+https://github.com/viomayo?tab=repositories
+https://github.com/JDavd?tab=repositories
+
+https://www.anysurfer.be/fr/documentation/articles/detail/la-declaration-daccessibilite
+
 > Quiz, détermination des espèces de chauve-souris en hiver, pour Plecotus/Natagora. Une erreur ? Une idée ? Contribuez au projet ou [contactez-moi](https://github.com/lebolnobel).
 
 👉 [Testez-le](https://plecotus.netlify.app/) vous aussi !

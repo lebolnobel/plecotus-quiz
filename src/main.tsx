@@ -9,6 +9,7 @@ import Quiz from './app/pages/MainQuiz';
 import Learn from './app/pages/Learn';
 import Species from './app/pages/Species';
 import About from './app/pages/About';
+import Counting from './app/pages/Counting';
 import PlecotusProvider from './context/PlecotusAppContext';
 import QuizAppContext from './context/QuizAppContext';
 
@@ -31,6 +32,10 @@ const router = createBrowserRouter(
         {
           path: '/quiz',
           element: <Quiz />,
+        },
+        {
+          path: '/counting',
+          element: <Counting />,
         },
         {
           path: '/learn',

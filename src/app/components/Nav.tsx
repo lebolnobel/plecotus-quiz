@@ -106,6 +106,15 @@ const Nav = (): React.ReactNode => {
             </li>
             <li className="relative">
               <NavLink
+                to="../counting"
+                className={({ isActive }) => className(isActive)}
+                title={intl.formatMessage({ id: 'menu.counting' })}
+              >
+                <FormattedMessage id="menu.counting" />
+              </NavLink>
+            </li>
+            <li className="relative">
+              <NavLink
                 to="../learn"
                 className={({ isActive }) => className(isActive)}
                 title={intl.formatMessage({ id: 'menu.learn' })}

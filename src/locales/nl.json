@@ -75,10 +75,23 @@
   "menu": {
     "home": "Start",
     "quiz": "Quiz",
+    "counting": "Tellen",
     "learn": "Leren",
     "resources": "Bronnen",
     "about": "Over de app",
     "skipToContent": "Naar de inhoud gaan"
+  },
+  "counting": {
+    "title": "Vleermuizen tellen",
+    "total": "Totaal aantal individuen",
+    "reset": "Opnieuw instellen",
+    "resetConfirm": "Alle tellers opnieuw instellen?",
+    "storageError": "De tellingen konden niet op dit apparaat worden opgeslagen.",
+    "speciesInfo": "Meer informatie",
+    "increase": "Een individu toevoegen",
+    "decrease": "Een individu verwijderen",
+    "editCount": "Het aantal individuen aanpassen",
+    "countForSpecies": "Aantal individuen"
   },
   "image": {
     "play": "Jouw beurt!",

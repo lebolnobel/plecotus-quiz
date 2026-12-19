@@ -75,10 +75,23 @@
   "menu": {
     "home": "Accueil",
     "quiz": "Quiz",
+    "counting": "Comptage",
     "learn": "Apprendre",
     "resources": "Ressources",
     "about": "À propos",
     "skipToContent": "Aller au contenu"
+  },
+  "counting": {
+    "title": "Comptage des chauves-souris",
+    "total": "Nombre total d'individus",
+    "reset": "Réinitialiser",
+    "resetConfirm": "Réinitialiser tous les compteurs ?",
+    "storageError": "Impossible de sauvegarder les comptages sur cet appareil.",
+    "speciesInfo": "En savoir plus",
+    "increase": "Ajouter un individu",
+    "decrease": "Retirer un individu",
+    "editCount": "Modifier le nombre d'individus",
+    "countForSpecies": "Nombre d'individus"
   },
   "image": {
     "play": "À vous de jouer !",
