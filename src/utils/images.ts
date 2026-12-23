@@ -777,13 +777,13 @@ export const images: Array<ImageType> = [
     authorId: 15,
     place: 'Folx-les-Caves',
   },
-  {
-    speciesId: SP.Md,
-    title: 'Md',
+  /*  {
+    speciesId: SP.Mn,
+    title: 'Mn',
     url: './assets/img/species/c1b59c51-05de-456e-b741-3ad9922949b6.jpg',
     authorId: undefined,
     place: 'Folx-les-Caves',
-  },
+  }, */
 ];
 
 type AuthorType = {
