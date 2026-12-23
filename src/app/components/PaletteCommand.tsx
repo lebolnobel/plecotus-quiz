@@ -31,6 +31,8 @@ type OptionsType = {
 const PaletteCommand = (): React.ReactNode => {
   const ref = React.useRef<HTMLDivElement | null>(null);
 
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
+
   const [isOpen, setIsOpen] = React.useState(false);
   const [query, setQuery] = React.useState('');
   const [index, setIndex] = React.useState(0);
@@ -49,7 +51,12 @@ const PaletteCommand = (): React.ReactNode => {
         icon: <GoMortarBoard role="presentation" />,
         shortcut: [
           isMac ? (
-            <MdKeyboardOptionKey />
+            <>
+              <MdKeyboardOptionKey />
+              <span className="sr-only">
+                {intl.formatMessage({ id: 'shortcuts.OPTION' })}
+              </span>
+            </>
           ) : (
             intl.formatMessage({ id: 'shortcuts.ALT' })
           ),
@@ -63,7 +70,12 @@ const PaletteCommand = (): React.ReactNode => {
         icon: <GoGear role="presentation" />,
         shortcut: [
           isMac ? (
-            <MdKeyboardOptionKey />
+            <>
+              <MdKeyboardOptionKey />
+              <span className="sr-only">
+                {intl.formatMessage({ id: 'shortcuts.OPTION' })}
+              </span>
+            </>
           ) : (
             intl.formatMessage({ id: 'shortcuts.ALT' })
           ),
@@ -167,9 +179,15 @@ const PaletteCommand = (): React.ReactNode => {
           setIndex((prevIndex) =>
             prevIndex < commands.length - 1 ? prevIndex + 1 : 0,
           );
-        } else if (event.key === 'Enter' || event.key === ' ') {
+        } else if (event.key === 'Tab') {
+          // Modal dialog whose only focusable element is the search field
+          // (options use aria-activedescendant): Tab must not leave it.
           event.preventDefault();
-          commands[index].onClick();
+          inputRef.current?.focus();
+        } else if (event.key === 'Enter') {
+          // Space is not handled (it must be usable in the search field)
+          event.preventDefault();
+          commands[index]?.onClick();
           setIsOpen(false);
         }
       }
@@ -185,6 +203,12 @@ const PaletteCommand = (): React.ReactNode => {
   }, [index, commands, isOpen]);
 
   React.useEffect(() => {
+    if (!isOpen) {
+      const active = document.activeElement;
+      if (!active || active === document.body) {
+        document.body.focus();
+      }
+    }
     return () => setIndex(0);
   }, [isOpen]);
 
@@ -197,6 +221,8 @@ const PaletteCommand = (): React.ReactNode => {
           <div
             ref={ref}
             role="dialog"
+            aria-modal="true"
+            aria-label={intl.formatMessage({ id: 'aria.commandPalette' })}
             className="max-w-xl mx-auto overflow-hidden transition-all transform bg-white divide-y divide-gray-100 shadow-2xl rounded-xl ring-1 ring-black ring-opacity-5"
           >
             <div className="relative bg-gray-50">
@@ -205,38 +231,58 @@ const PaletteCommand = (): React.ReactNode => {
                 className="pointer-events-none absolute top-3.5 left-4 h-5 w-5 text-gray-400 md"
               />
               <input
+                ref={inputRef}
                 type="text"
                 className="w-full h-12 pr-4 text-gray-800 placeholder-gray-400 bg-transparent border-0 pl-11 outline-none"
                 placeholder={intl.formatMessage({ id: 'commands.info' })}
                 value={query}
-                onChange={(e) => setQuery(e.currentTarget.value)}
+                onChange={(e) => {
+                  setQuery(e.currentTarget.value);
+                  setIndex(0);
+                }}
                 role="combobox"
+                aria-label={intl.formatMessage({ id: 'commands.info' })}
                 aria-expanded={isOpen}
-                aria-controls="options"
+                aria-controls="palette-options"
+                aria-autocomplete="list"
+                aria-activedescendant={
+                  commands.length !== 0 ? `palette-option-${index}` : undefined
+                }
                 autoFocus
               />
             </div>
             <ul
               className="p-3 space-y-2 overflow-y-auto max-h-96 scroll-py-3"
-              id="options"
+              id="palette-options"
               role="listbox"
+              aria-label={intl.formatMessage({ id: 'aria.commandPalette' })}
             >
               {commands.length === 0 ? (
                 <li
                   className="p-3 text-gray-500 duration-200 select-none group rounded-xl"
-                  id="option-0"
+                  id="palette-option-0"
                   key="option-0"
+                  role="option"
+                  aria-selected={false}
+                  aria-disabled="true"
                 >
                   <FormattedMessage id="commands.noResult" />
                 </li>
               ) : (
                 commands.map((option, optIndex) => {
+                  const onClick = () => {
+                    option.onClick();
+                    setIsOpen(false);
+                  };
+
                   return (
                     <li
                       className={`p-3 text-gray-500 duration-200 select-none group rounded-xl hover:text-natagora hover:bg-gray-50 ${index === optIndex ? 'text-natagora bg-gray-50' : ''} cursor-pointer flex`}
-                      id={`option-${optIndex}`}
+                      id={`palette-option-${optIndex}`}
                       key={`option-${option.name}`}
-                      onClick={option.onClick}
+                      role="option"
+                      aria-selected={index === optIndex}
+                      onClick={onClick}
                     >
                       <span className="pt-0.5">{option.icon}</span>
 
@@ -267,19 +313,32 @@ const PaletteCommand = (): React.ReactNode => {
             <div className="flex flex-wrap items-center bg-gray-100 py-2.5 px-4 text-xs text-gray-400">
               <kbd className="px-1 py-1 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
                 <IoReturnDownBack />
+                <span className="sr-only">
+                  <FormattedMessage id="shortcuts.enter" />
+                </span>
               </kbd>
-              <span>pour sélectionner</span>
+              <span>
+                <FormattedMessage id="settings.select" />
+              </span>
               <kbd className="px-1 py-1 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
                 <GoArrowDown role="presentation" />
+                <span className="sr-only">
+                  <FormattedMessage id="shortcuts.arrowDown" />
+                </span>
               </kbd>
               <kbd className="px-1 py-1 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
                 <GoArrowUp role="presentation" />
+                <span className="sr-only">
+                  <FormattedMessage id="shortcuts.arrowUp" />
+                </span>
               </kbd>
-              <span>pour naviguer</span>
+              <span>
+                <FormattedMessage id="settings.navigate" />
+              </span>
               <kbd className="px-2 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
-                Esc
+                <FormattedMessage id="shortcuts.esc" />
               </kbd>
-              pour fermer.
+              <FormattedMessage id="settings.close" />.
             </div>
           </div>
         </div>
