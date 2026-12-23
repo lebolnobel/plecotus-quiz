@@ -784,6 +784,69 @@ export const images: Array<ImageType> = [
     authorId: undefined,
     place: 'Folx-les-Caves',
   }, */
+  {
+    speciesId: SP.MD,
+    title: 'MD',
+    url: './assets/img/species/71358a32-61fc-43d6-81b7-cf655eab3232.jpg',
+    authorId: 4,
+    place: 'Lanaye',
+  },
+  {
+    speciesId: SP.Mn,
+    title: 'Mn',
+    url: './assets/img/species/98b7b519-804f-4352-b286-f91317c772fc.jpg',
+    authorId: 4,
+    place: 'Lanaye',
+  },
+  {
+    speciesId: SP.Mn,
+    title: 'Mn',
+    url: './assets/img/species/2414df79-39ae-4bef-88c3-531a2bca15fe.jpg',
+    authorId: 4,
+    place: 'Lanaye',
+  },
+  {
+    speciesId: SP.Mn,
+    title: 'Mn',
+    url: './assets/img/species/0f915ef4-4717-4238-939a-fc0c4dff2f12.jpg',
+    authorId: 4,
+    place: 'Lanaye',
+  },
+  {
+    speciesId: SP.Mn,
+    title: 'Mn',
+    url: './assets/img/species/9bf7f957-97a2-47df-b881-d7b346553c52.jpg',
+    authorId: 4,
+    place: 'Lanaye',
+  },
+  {
+    speciesId: SP.Pleaur,
+    title: 'Pleaur',
+    url: './assets/img/species/fdd77b48-25e4-4c61-a1df-faffa9aabc98.jpg',
+    authorId: 4,
+    place: 'Lanaye',
+  },
+  {
+    speciesId: SP.Pleaur,
+    title: 'Pleaur',
+    url: './assets/img/species/0203ab34-62e0-4ffe-8ab5-69369f7f00ac.jpg',
+    authorId: 4,
+    place: 'Lanaye',
+  },
+  {
+    speciesId: SP.Pleaur,
+    title: 'Pleaur',
+    url: './assets/img/species/52772512-81e9-4320-acc1-24bec4b362f5.jpg',
+    authorId: 4,
+    place: 'Lanaye',
+  },
+  {
+    speciesId: SP.Mn,
+    title: 'Mn',
+    url: './assets/img/species/db34764b-176e-4fdc-a863-267350e14bef.jpg',
+    authorId: 4,
+    place: 'Lanaye',
+  },
 ];
 
 type AuthorType = {
