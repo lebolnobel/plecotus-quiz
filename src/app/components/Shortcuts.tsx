@@ -34,7 +34,12 @@ const Shortcuts = (): React.ReactNode => {
         icon: <GoMortarBoard role="presentation" />,
         shortcut: [
           isMac ? (
-            <MdKeyboardOptionKey />
+            <>
+              <MdKeyboardOptionKey />
+              <span className="sr-only">
+                <FormattedMessage id="shortcuts.OPTION" />
+              </span>
+            </>
           ) : (
             <FormattedMessage id="shortcuts.ALT" />
           ),
@@ -47,7 +52,12 @@ const Shortcuts = (): React.ReactNode => {
         icon: <GoArrowRight role="presentation" />,
         shortcut: [
           isMac ? (
-            <MdKeyboardOptionKey />
+            <>
+              <MdKeyboardOptionKey />
+              <span className="sr-only">
+                <FormattedMessage id="shortcuts.OPTION" />
+              </span>
+            </>
           ) : (
             <FormattedMessage id="shortcuts.ALT" />
           ),
@@ -60,7 +70,12 @@ const Shortcuts = (): React.ReactNode => {
         icon: <GoMoveToStart role="presentation" />,
         shortcut: [
           isMac ? (
-            <MdKeyboardOptionKey />
+            <>
+              <MdKeyboardOptionKey />
+              <span className="sr-only">
+                <FormattedMessage id="shortcuts.OPTION" />
+              </span>
+            </>
           ) : (
             <FormattedMessage id="shortcuts.ALT" />
           ),
@@ -73,7 +88,12 @@ const Shortcuts = (): React.ReactNode => {
         icon: <GoScreenFull role="presentation" />,
         shortcut: [
           isMac ? (
-            <MdKeyboardOptionKey />
+            <>
+              <MdKeyboardOptionKey />
+              <span className="sr-only">
+                <FormattedMessage id="shortcuts.OPTION" />
+              </span>
+            </>
           ) : (
             <FormattedMessage id="shortcuts.ALT" />
           ),
@@ -86,7 +106,12 @@ const Shortcuts = (): React.ReactNode => {
         icon: <GoGear role="presentation" />,
         shortcut: [
           isMac ? (
-            <MdKeyboardOptionKey />
+            <>
+              <MdKeyboardOptionKey />
+              <span className="sr-only">
+                <FormattedMessage id="shortcuts.OPTION" />
+              </span>
+            </>
           ) : (
             <FormattedMessage id="shortcuts.ALT" />
           ),
@@ -142,20 +167,19 @@ const Shortcuts = (): React.ReactNode => {
         <div
           ref={ref}
           role="dialog"
+          aria-modal="true"
+          aria-labelledby="shortcuts-title"
           className="items-center justify-center shadow-lg max-w-xl w-full"
         >
           <div className="max-w-xl mx-auto overflow-hidden transition-all transform bg-white divide-y divide-gray-100 shadow-2xl rounded-xl ring-1 ring-black ring-opacity-5">
             <button
               type="button"
               aria-label={intl.formatMessage({ id: 'aria.close' })}
-              autoFocus
               onClick={toggleShortcutsMode}
               className="absolute top-3 end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              autoFocus
             >
               <GoX role="presentation" size="24" className="inline-flex" />
-              <span className="sr-only">
-                <FormattedMessage id="action.close" />
-              </span>
             </button>
             <div className="p-4">
               <div className="flex flex-row items-center text-left">
@@ -163,22 +187,20 @@ const Shortcuts = (): React.ReactNode => {
                   <GoQuestion role="presentation" size="24" />
                 </div>
                 <div>
-                  <h3 className="flex-auto text-2xl font-medium text-slate-900 uppercase">
+                  <h3
+                    id="shortcuts-title"
+                    className="flex-auto text-2xl font-medium text-slate-900 uppercase"
+                  >
                     <FormattedMessage id="shortcuts.shortcuts" />
                   </h3>
                 </div>
               </div>
             </div>
 
-            <ul
-              className="p-3 space-y-2 overflow-y-auto max-h-96 scroll-py-3"
-              id="options"
-              role="listbox"
-            >
-              {options.map((option, optIndex) => (
+            <ul className="p-3 space-y-2 overflow-y-auto max-h-96 scroll-py-3">
+              {options.map((option) => (
                 <li
                   className="p-3 text-gray-500 duration-200 select-none group rounded-xl flex"
-                  id={`option-${optIndex}`}
                   key={`option-${option.name}`}
                 >
                   <span className="pt-0.5">{option.icon}</span>

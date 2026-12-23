@@ -72,9 +72,6 @@ const Question = (props: QuestionType): React.ReactNode => {
             onClick={toggleEnlarged}
           />
         </div>
-        <figcaption className="sr-only">
-          <FormattedMessage id="image.playDetail" />
-        </figcaption>
       </figure>
 
       <ZoomImage
@@ -115,7 +112,9 @@ const Question = (props: QuestionType): React.ReactNode => {
             )}
           </dd>
 
-          <div className="w-full h-px sm:w-10">&nbsp;</div>
+          <div className="w-full h-px sm:w-10" aria-hidden="true">
+            &nbsp;
+          </div>
 
           <dt className="sr-only">
             <FormattedMessage id="action.raiseError" />
@@ -123,7 +122,7 @@ const Question = (props: QuestionType): React.ReactNode => {
           <dd className="flex items-center">
             <a
               title={intl.formatMessage({ id: 'action.raiseError' })}
-              aria-label={intl.formatMessage({ id: 'aria.raiseError' })}
+              aria-label={`${intl.formatMessage({ id: 'aria.raiseError' })} (${intl.formatMessage({ id: 'action.openNewTab' })})`}
               className="flex bg-transparent hover:bg-gray-200 hover:text-gray-600 rounded-lg space-x-3 size-8 items-center justify-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
               href={`${BUG}${currentImage.url}`}
               target="_blank"
@@ -146,6 +145,8 @@ const Question = (props: QuestionType): React.ReactNode => {
               type="button"
               title={intl.formatMessage({ id: 'action.settings' })}
               aria-label={intl.formatMessage({ id: 'aria.settings' })}
+              aria-haspopup="dialog"
+              aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.Q' })}
               className="flex bg-transparent hover:bg-gray-200 hover:text-gray-600 rounded-lg space-x-3 size-8 items-center justify-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
               onClick={toggleSettingsMode}
             >
@@ -171,6 +172,9 @@ const Question = (props: QuestionType): React.ReactNode => {
               type="button"
               title={intl.formatMessage({ id: 'action.fullScreen' })}
               aria-label={intl.formatMessage({ id: 'aria.fullScreen' })}
+              aria-haspopup="dialog"
+              aria-expanded={enlarged}
+              aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.F' })}
               className="flex bg-transparent hover:bg-gray-200 hover:text-gray-600 rounded-lg space-x-3 size-8 items-center justify-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
               onClick={toggleEnlarged}
             >
@@ -188,7 +192,9 @@ const Question = (props: QuestionType): React.ReactNode => {
             </Overlay>
           </dd>
 
-          <div className="w-10">&nbsp;</div>
+          <div className="w-10" aria-hidden="true">
+            &nbsp;
+          </div>
 
           <dt className="sr-only">
             <FormattedMessage id="action.reset" />
@@ -198,6 +204,7 @@ const Question = (props: QuestionType): React.ReactNode => {
               type="button"
               title={intl.formatMessage({ id: 'action.reset' })}
               aria-label={intl.formatMessage({ id: 'aria.reset' })}
+              aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.R' })}
               className="relative flex bg-transparent hover:bg-gray-200 hover:text-gray-600 rounded-lg space-x-3 size-8 items-center justify-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
               onClick={onReset}
             >
@@ -222,7 +229,8 @@ const Question = (props: QuestionType): React.ReactNode => {
             <button
               type="button"
               title={intl.formatMessage({ id: 'action.next' })}
-              aria-label={intl.formatMessage({ id: 'action.next' })}
+              aria-label={intl.formatMessage({ id: 'aria.next' })}
+              aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.N' })}
               className="flex bg-transparent hover:bg-gray-200 hover:text-gray-600 rounded-lg space-x-3 size-8 items-center justify-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
               onClick={onNext}
             >

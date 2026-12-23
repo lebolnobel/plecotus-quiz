@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { IconContext } from 'react-icons';
 
 import Plecotus from './app/PlecotusApp';
 import ErrorPage from './app/pages/ErrorPage';
@@ -71,12 +72,15 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         display={NORMAL}
         totalQuestions={DEFAULT_TOTAL}
       >
-        <RouterProvider
-          router={router}
-          future={{
-            v7_startTransition: true,
-          }}
-        />
+        {/* Icons are decorative by default */}
+        <IconContext.Provider value={{ attr: { 'aria-hidden': 'true' } }}>
+          <RouterProvider
+            router={router}
+            future={{
+              v7_startTransition: true,
+            }}
+          />
+        </IconContext.Provider>
       </QuizAppContext>
     </PlecotusProvider>
   </React.StrictMode>,

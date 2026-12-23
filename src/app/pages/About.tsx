@@ -36,16 +36,14 @@ const About = (): React.ReactNode => {
                 title={intl.formatMessage({ id: 'img.quizApp' })}
                 loading="lazy"
               />
-              <figcaption className="sr-only">
-                <FormattedMessage id="img.quizApp" />
-              </figcaption>
             </figure>
 
             <div className="mt-6 font-medium">
               <NavLink
                 className="px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
                 title={intl.formatMessage({ id: 'action.launch' })}
-                to="../quiz"
+                aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.S' })}
+                to="/quiz"
               >
                 <FormattedMessage id="action.launch" />
 
@@ -129,7 +127,7 @@ const About = (): React.ReactNode => {
                 values={{
                   resources: (
                     <NavLink
-                      to="../learn"
+                      to="/learn"
                       title={intl.formatMessage({ id: 'action.learn' })}
                       className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                     >
@@ -192,7 +190,7 @@ const About = (): React.ReactNode => {
                   >
                     <img
                       src="./assets/img/plecotus/logo.svg"
-                      alt={intl.formatMessage({ id: 'natagora.plecotus' })}
+                      alt=""
                       title={intl.formatMessage({ id: 'natagora.plecotus' })}
                       loading="lazy"
                       className="block mx-auto h-auto"
@@ -214,10 +212,8 @@ const About = (): React.ReactNode => {
                   >
                     <img
                       src="./assets/img/natagora/logo.png"
-                      alt={intl.formatMessage({ id: 'natagora.natagoraLong' })}
-                      title={intl.formatMessage({
-                        id: 'natagora.natagoraLong',
-                      })}
+                      alt=""
+                      title={intl.formatMessage({ id: 'natagora.natagora' })}
                       loading="lazy"
                       className="block mx-auto h-auto"
                     />

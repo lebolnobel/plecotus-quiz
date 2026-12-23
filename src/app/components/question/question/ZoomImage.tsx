@@ -46,6 +46,9 @@ const ZoomImage = (props: ZoomImageType): React.ReactNode => {
         <div
           ref={ref}
           role="dialog"
+          aria-modal="true"
+          aria-labelledby="zoom-image-title"
+          aria-describedby="zoom-image-description"
           className="relative mx-2 my-2 md:mx-12 md:py-0 max-h-[90svh] w-full max-w-screen-lg overflow-auto"
         >
           <div className="relative bg-white rounded-lg shadow">
@@ -57,9 +60,6 @@ const ZoomImage = (props: ZoomImageType): React.ReactNode => {
               className="absolute top-3 end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               <GoX role="presentation" size="24" />
-              <span className="sr-only">
-                <FormattedMessage id="action.closePopup" />
-              </span>
             </button>
             <div className="p-4">
               <div className="flex flex-row items-center text-left">
@@ -67,11 +67,17 @@ const ZoomImage = (props: ZoomImageType): React.ReactNode => {
                   <GoImage role="presentation" size="64" />
                 </div>
                 <div>
-                  <h3 className="flex-auto text-2xl font-medium text-slate-900 uppercase">
+                  <h3
+                    id="zoom-image-title"
+                    className="flex-auto text-2xl font-medium text-slate-900 uppercase"
+                  >
                     <FormattedMessage id="image.play" />
                   </h3>
 
-                  <p className="text-sm text-gray-400">
+                  <p
+                    id="zoom-image-description"
+                    className="text-sm text-gray-400"
+                  >
                     <FormattedMessage id="image.playDetail" />
                   </p>
                 </div>

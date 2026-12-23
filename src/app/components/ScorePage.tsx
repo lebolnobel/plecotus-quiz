@@ -35,11 +35,19 @@ const ScorePage = (props: ScorePageType): React.ReactNode => {
             <div>
               <>
                 <div className="text-lg sm:text-2xl">
-                  <span className="text-4xl font-medium text-natagora">
-                    {score}
+                  <span aria-hidden="true">
+                    <span className="text-4xl font-medium text-natagora">
+                      {score}
+                    </span>
+                    <span className="text-base sm:text-base text-slate-500">
+                      /{totalQuestions}
+                    </span>
                   </span>
-                  <span className="text-base sm:text-base text-slate-500">
-                    /{totalQuestions}
+                  <span className="sr-only">
+                    <FormattedMessage
+                      id="quiz.scoreLabel"
+                      values={{ score, total: totalQuestions }}
+                    />
                   </span>
                 </div>
                 <div className="text-sm sm:text-base">
@@ -59,8 +67,9 @@ const ScorePage = (props: ScorePageType): React.ReactNode => {
         <div className="mt-4">
           <p className="py-2 text-center">
             <button
-              className="relative py-2 px-6 font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow relative inline-flex focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              className="relative py-2 px-6 font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow inline-flex focus:outline-none focus:ring-2 focus:ring-natagora/40"
               type="button"
+              aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.R' })}
               aria-label={intl.formatMessage({ id: 'aria.reset' })}
               onClick={onReset}
             >

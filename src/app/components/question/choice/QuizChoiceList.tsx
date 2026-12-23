@@ -3,6 +3,7 @@ import QuizChoiceItem from './QuizChoiceItem';
 import { SP, species } from '../../../../utils/species';
 import { useQuizContext } from '../../../../hooks/useQuizContext';
 import { DEFAULT_CHOICES } from '../../../../utils/constants';
+import { useIntl } from 'react-intl';
 
 type QuizChoiceListType = {
   rightAnswer: string;
@@ -13,6 +14,7 @@ type QuizChoiceListType = {
 const QuizChoiceList = (props: QuizChoiceListType): React.ReactNode => {
   const { value, rightAnswer, onSelectAnswer } = props;
 
+  const intl = useIntl();
   const { nbChoices } = useQuizContext();
 
   const choices = React.useMemo(() => {
@@ -25,7 +27,11 @@ const QuizChoiceList = (props: QuizChoiceListType): React.ReactNode => {
 
   return (
     <div className="my-8">
-      <div className="grid justify-items-stretch lg:grid-cols-2 lg:gap-2 md:grid-cols-2 md:gap-2 sm:grid-cols-2 sm:gap-2">
+      <div
+        role="radiogroup"
+        aria-label={intl.formatMessage({ id: 'quiz.choices' })}
+        className="grid justify-items-stretch lg:grid-cols-2 lg:gap-2 md:grid-cols-2 md:gap-2 sm:grid-cols-2 sm:gap-2"
+      >
         {choices.map((sp, index) => (
           <QuizChoiceItem
             key={sp}

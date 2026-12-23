@@ -21,9 +21,6 @@ const Home = (): React.ReactNode => {
             className="absolute inset-0 w-full object-cover"
             loading="lazy"
           />
-          <figcaption className="sr-only">
-            <FormattedMessage id="natagora.plecotus" />
-          </figcaption>
         </figure>
         <div className="flex-auto md:px-6">
           <div className="flex flex-wrap">
@@ -55,7 +52,8 @@ const Home = (): React.ReactNode => {
               <NavLink
                 className="px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
                 title={intl.formatMessage({ id: 'action.launch' })}
-                to="../quiz"
+                aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.S' })}
+                to="/quiz"
               >
                 <FormattedMessage id="action.launch" />
                 <Overlay>
@@ -68,7 +66,8 @@ const Home = (): React.ReactNode => {
               <NavLink
                 className="px-6 py-2 font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
                 title={intl.formatMessage({ id: 'action.learn' })}
-                to="../learn"
+                aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.1' })}
+                to="/learn"
               >
                 <FormattedMessage id="action.learn" />
                 <Overlay>

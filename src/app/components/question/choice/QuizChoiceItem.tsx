@@ -23,33 +23,38 @@ const QuizChoiceItem = (props: QuizAnswerType): React.ReactNode => {
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault(); // Avoid scrolling the page on Space
       onSelectAnswer(id);
     }
   };
 
   const isSelected = value === id;
+  const labelId = `answer-${id}`;
 
   return (
     <div
+      role="radio"
+      aria-checked={isSelected}
+      aria-labelledby={labelId}
       tabIndex={0}
       onKeyDown={handleKeyDown}
+      onClick={onChange}
       className={`mb-3 focus:outline-none focus:ring-2 focus:ring-natagora/40 cursor-pointer rounded-md border border-slate-300 border-primary border-opacity-[0.5] transition-colors ${
         isSelected
           ? 'bg-natagora/10 ring-2 ring-natagora/40'
           : 'hover:bg-accent hover:shadow hover:bg-primary hover:text-accent hover:bg-slate-100'
       }`}
     >
-      <label className="block p-3 px-5">
-        <input
-          type="radio"
-          name="answer"
-          checked={isSelected}
-          onChange={onChange}
-          className="accent-primary -mt-1 align-middle focus:outline-none"
-          value={id}
-          tabIndex={-1}
-        />
-        <span className="ps-3 font-normal text-base">
+      <div className="block p-3 px-5">
+        <span
+          aria-hidden="true"
+          className={`inline-block size-3.5 -mt-1 align-middle rounded-full border ${
+            isSelected
+              ? 'border-4 border-natagora'
+              : 'border-slate-400 bg-white'
+          }`}
+        ></span>
+        <span id={labelId} className="ps-3 font-normal text-base">
           {display === ABBR ? (
             id
           ) : (
@@ -64,7 +69,7 @@ const QuizChoiceItem = (props: QuizAnswerType): React.ReactNode => {
             </>
           )}
         </span>
-      </label>
+      </div>
     </div>
   );
 };

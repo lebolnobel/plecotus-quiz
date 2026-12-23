@@ -25,10 +25,13 @@ const Nav = (): React.ReactNode => {
     ${isActive ? 'text-white bg-natagora' : 'md:hover:bg-gray-100 md:hover:text-natagora'}`;
 
   return (
-    <nav className="text-base bg-gray-50 border-gray-200">
+    <nav
+      className="text-base bg-gray-50 border-gray-200"
+      aria-label={intl.formatMessage({ id: 'aria.mainNav' })}
+    >
       <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
         <NavLink
-          to="../"
+          to="/"
           className="flex items-center space-x-3 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natagora/40"
         >
           <img
@@ -45,16 +48,12 @@ const Nav = (): React.ReactNode => {
 
         <button
           type="button"
-          className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none
-          focus:ring-2 focus:ring-natagora/40"
+          className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-natagora/40"
           aria-controls="navbar-default"
           aria-expanded={isOpen}
           aria-label={intl.formatMessage({ id: 'aria.openMenu' })}
           onClick={() => setIsOpen(!isOpen)}
         >
-          <span className="sr-only">
-            <FormattedMessage id="action.openMenu" />
-          </span>
           <svg
             className="w-5 h-5"
             aria-hidden="true"
@@ -78,9 +77,11 @@ const Nav = (): React.ReactNode => {
           <ul className="font-medium flex flex-col p-4 mt-4 md:flex-row md:space-x-4 lg:space-x-8 rtl:space-x-reverse md:p-0 md:mt-0 md:border-0">
             <li className="relative">
               <NavLink
-                to="../"
+                to="/"
                 className={({ isActive }) => className(isActive)}
                 title={intl.formatMessage({ id: 'menu.home' })}
+                aria-label={intl.formatMessage({ id: 'menu.home' })}
+                aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.H' })}
               >
                 <GoHome role="presentation" size="24" />
                 <Overlay>
@@ -92,9 +93,10 @@ const Nav = (): React.ReactNode => {
             </li>
             <li className="relative">
               <NavLink
-                to="../quiz"
+                to="/quiz"
                 className={({ isActive }) => className(isActive)}
                 title={intl.formatMessage({ id: 'menu.quiz' })}
+                aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.S' })}
               >
                 <FormattedMessage id="menu.quiz" />
                 <Overlay>
@@ -106,7 +108,7 @@ const Nav = (): React.ReactNode => {
             </li>
             <li className="relative">
               <NavLink
-                to="../counting"
+                to="/counting"
                 className={({ isActive }) => className(isActive)}
                 title={intl.formatMessage({ id: 'menu.counting' })}
               >
@@ -115,9 +117,10 @@ const Nav = (): React.ReactNode => {
             </li>
             <li className="relative">
               <NavLink
-                to="../learn"
+                to="/learn"
                 className={({ isActive }) => className(isActive)}
                 title={intl.formatMessage({ id: 'menu.learn' })}
+                aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.1' })}
               >
                 <FormattedMessage id="menu.learn" />
 
@@ -130,9 +133,10 @@ const Nav = (): React.ReactNode => {
             </li>
             <li className="relative">
               <NavLink
-                to="../about"
+                to="/about"
                 className={({ isActive }) => className(isActive)}
                 title={intl.formatMessage({ id: 'menu.about' })}
+                aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.2' })}
               >
                 <FormattedMessage id="menu.about" />
 
@@ -144,14 +148,26 @@ const Nav = (): React.ReactNode => {
               </NavLink>
             </li>
             <li className="relative pt-6 md:pt-0">
-              <div className="inline-flex">
+              <div
+                className="inline-flex"
+                role="group"
+                aria-label={intl.formatMessage({ id: 'aria.language' })}
+              >
                 <button
+                  type="button"
+                  lang={LOCALE.FR}
+                  aria-label="Français (FR)"
+                  aria-pressed={isLocaleActive(LOCALE.FR)}
                   onClick={() => setLocale && setLocale(LOCALE.FR)}
                   className={`block py-2 px-3 rounded-l focus:outline-none focus:ring-2 focus:ring-natagora/40 ${isLocaleActive(LOCALE.FR) ? 'text-natagora bg-gray-100' : 'text-gray-400 hover:bg-gray-200 hover:text-natagora'}`}
                 >
                   {LOCALE.FR.toUpperCase()}
                 </button>
                 <button
+                  type="button"
+                  lang={LOCALE.NL}
+                  aria-label="Nederlands (NL)"
+                  aria-pressed={isLocaleActive(LOCALE.NL)}
                   onClick={() => setLocale && setLocale(LOCALE.NL)}
                   className={`block py-2 px-3 rounded-r focus:outline-none focus:ring-2 focus:ring-natagora/40 ${isLocaleActive(LOCALE.NL) ? 'text-natagora bg-gray-100' : 'text-gray-400 hover:bg-gray-200 hover:text-natagora'}`}
                 >

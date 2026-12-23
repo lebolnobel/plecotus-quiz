@@ -35,7 +35,10 @@
       "misc": "Autres",
       "id": "Fiche d'identification"
     },
-    "default": "Voir le mémo pour plus d'infos !"
+    "default": "Voir le mémo pour plus d'infos !",
+    "progress": "Question {current} sur {total}",
+    "scoreLabel": "Score : {score} sur {total}",
+    "choices": "Choisissez l'espèce"
   },
   "about": {
     "title": "À propos de Plecotus Quiz",
@@ -59,7 +62,8 @@
   "footer": {
     "info": "Fait avec {hearth}, réalisé dans le cadre du TFE de {plecotus}, pour {natagora}",
     "raiseError": "Une erreur ? Une idée ? Contribuez au projet sur {link}",
-    "commandPalette": "pour ouvrir la palette de commande"
+    "commandPalette": "pour ouvrir la palette de commande",
+    "love": "amour"
   },
   "resources": {
     "title": "Ressources utiles pour les recensements hivernaux",
@@ -90,16 +94,15 @@
     "speciesInfo": "En savoir plus",
     "increase": "Ajouter un individu",
     "decrease": "Retirer un individu",
-    "editCount": "Modifier le nombre d'individus",
     "countForSpecies": "Nombre d'individus"
   },
   "image": {
     "play": "À vous de jouer !",
     "playDetail": "Trouver l'espèce qui se cache derrière cette image",
     "author": "Auteur",
-    "unkownAuthor": "Anonyme",
     "location": "Lieu",
-    "unknownLocation": "Lieu inconnu"
+    "unknownLocation": "Lieu inconnu",
+    "unknownAuthor": "Anonyme"
   },
   "action": {
     "launch": "Lancer le quiz !",
@@ -128,7 +131,10 @@
     "settings": "Paramètres",
     "fullScreen": "Plein écran",
     "openMenu": "Ouvrir le menu",
-    "download": "Télécharger"
+    "mainNav": "Navigation principale",
+    "language": "Langue",
+    "loading": "Chargement…",
+    "commandPalette": "Palette de commandes"
   },
   "commands": {
     "info": "Que cherchez-vous ?",
@@ -189,7 +195,12 @@
     "?": "?",
     "esc": "Esc",
     "CTRL": "CTRL",
-    "ALT": "ALT"
+    "ALT": "ALT",
+    "enter": "Entrée",
+    "arrowDown": "Flèche bas",
+    "arrowUp": "Flèche haut",
+    "CMD": "Cmd",
+    "OPTION": "Option"
   },
   "img": {
     "quizApp": "Plecotus quiz"

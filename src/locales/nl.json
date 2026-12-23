@@ -35,7 +35,10 @@
       "misc": "Overig",
       "id": "Identificatiekaart"
     },
-    "default": "Bekijk de memo voor meer informatie!"
+    "default": "Bekijk de memo voor meer informatie!",
+    "progress": "Vraag {current} van {total}",
+    "scoreLabel": "Score: {score} van {total}",
+    "choices": "Kies de soort"
   },
   "about": {
     "title": "Over Plecotus Quiz",
@@ -59,7 +62,8 @@
   "footer": {
     "info": "Gemaakt met {hearth}, gerealiseerd als onderdeel van het afstudeerproject van {plecotus}, voor {natagora}",
     "raiseError": "Een fout? Een idee? Draag bij aan het project op {link}",
-    "commandPalette": "om het opdrachtpalet te openen"
+    "commandPalette": "om het opdrachtpalet te openen",
+    "love": "liefde"
   },
   "resources": {
     "title": "Handige bronnen voor wintertellingen",
@@ -90,16 +94,15 @@
     "speciesInfo": "Meer informatie",
     "increase": "Een individu toevoegen",
     "decrease": "Een individu verwijderen",
-    "editCount": "Het aantal individuen aanpassen",
     "countForSpecies": "Aantal individuen"
   },
   "image": {
     "play": "Jouw beurt!",
     "playDetail": "Vind de soort achter deze afbeelding",
     "author": "Auteur",
-    "unkownAuthor": "Anoniem",
     "location": "Locatie",
-    "unknownLocation": "Onbekende locatie"
+    "unknownLocation": "Onbekende locatie",
+    "unknownAuthor": "Anoniem"
   },
   "action": {
     "launch": "Start de quiz!",
@@ -121,14 +124,17 @@
     "openNewTab": "Open in een nieuw tabblad"
   },
   "aria": {
-    "reset": "reset",
-    "next": "next",
-    "close": "close",
-    "raiseError": "raise error",
-    "settings": "settings",
-    "fullScreen": "full screen",
-    "openMenu": "open menu",
-    "download": "download"
+    "reset": "Begin opnieuw",
+    "next": "Volgende vraag",
+    "close": "Sluiten",
+    "raiseError": "Een fout melden",
+    "settings": "Instellingen",
+    "fullScreen": "Volledig scherm",
+    "openMenu": "Menu openen",
+    "mainNav": "Hoofdnavigatie",
+    "language": "Taal",
+    "loading": "Laden…",
+    "commandPalette": "Opdrachtenpalet"
   },
   "commands": {
     "info": "Wat zoekt je?",
@@ -189,7 +195,12 @@
     "?": "?",
     "esc": "Esc",
     "CTRL": "CTRL",
-    "ALT": "ALT"
+    "ALT": "ALT",
+    "enter": "Enter",
+    "arrowDown": "Pijl omlaag",
+    "arrowUp": "Pijl omhoog",
+    "CMD": "Cmd",
+    "OPTION": "Option"
   },
   "img": {
     "quizApp": "Plecotus quiz"

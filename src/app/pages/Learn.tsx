@@ -1,21 +1,12 @@
 import * as React from 'react';
 import { GoArrowRight } from 'react-icons/go';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { species } from '../../utils/species';
 import { MEMO } from '../../utils/constants';
 
 const Learn = (): React.ReactNode => {
   const intl = useIntl();
-  const navigate = useNavigate();
-
-  const handleKeyDown = (sp: string) => {
-    return (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        navigate(`/species/${sp}`);
-      }
-    };
-  };
 
   return (
     <section className="mx-auto block">
@@ -37,12 +28,10 @@ const Learn = (): React.ReactNode => {
 
           <div className="w-full mt-4 mx-auto grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 space-y-4 sm:space-y-0">
             {Object.keys(species).map((sp, index) => (
-              <div
+              <NavLink
                 key={index}
-                tabIndex={0}
-                onClick={() => navigate(`/species/${sp}`)}
-                onKeyDown={handleKeyDown(sp)}
-                className="max-w-full border border-gray-200 rounded-lg hover:shadow hover:bg-slate-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                to={`/species/${sp}`}
+                className="block max-w-full border border-gray-200 rounded-lg hover:shadow hover:bg-slate-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
                 <div className="relative h-48 md:h-36 rounded-t-lg group overflow-hidden">
                   <img
@@ -50,10 +39,10 @@ const Learn = (): React.ReactNode => {
                       species[sp]?.image ||
                       './assets/img/resources/placeholder.jpg'
                     }
-                    alt={species[sp].name}
+                    alt=""
                     title={species[sp].name}
-                    loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-125"
+                    loading="lazy"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent">
@@ -70,7 +59,7 @@ const Learn = (): React.ReactNode => {
                 <div className="p-4">
                   <p className="font-normal text-sm">{species[sp].short}</p>
                 </div>
-              </div>
+              </NavLink>
             ))}
           </div>
         </div>
@@ -93,7 +82,6 @@ const Learn = (): React.ReactNode => {
                     <div className="flex-auto flex space-x-4">
                       <a
                         href={MEMO}
-                        aria-label={intl.formatMessage({ id: 'aria.download' })}
                         className="px-6 py-2 font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow focus:outline-none focus:ring-2 focus:ring-natagora/40"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -122,9 +110,6 @@ const Learn = (): React.ReactNode => {
                     title={intl.formatMessage({ id: 'action.memo' })}
                     loading="lazy"
                   />
-                  <figcaption className="sr-only">
-                    <FormattedMessage id="action.memo" />
-                  </figcaption>
                 </figure>
               </div>
             </div>

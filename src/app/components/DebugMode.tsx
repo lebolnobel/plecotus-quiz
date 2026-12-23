@@ -35,7 +35,10 @@ const DebugMode = (): React.ReactNode => {
   if (navigator.userAgent.indexOf('like Mac') != -1) OSName = 'iOS';
 
   return (
-    <div className="rounded-lg bg-gray-700 text-white fixed bottom-0 left-0 m-5 opacity-50 z-50 text-base">
+    <aside
+      aria-labelledby="debug-title"
+      className="rounded-lg bg-gray-700 text-white fixed bottom-0 left-0 m-5 opacity-50 z-50 text-base"
+    >
       <div className="flex flex-row w-full gap-5 items-center py-5 pl-8">
         <button
           type="button"
@@ -45,16 +48,13 @@ const DebugMode = (): React.ReactNode => {
           onClick={toggleDebugMode}
         >
           <GoX role="presentation" size="24" />
-          <span className="sr-only">
-            <FormattedMessage id="action.closePopup" />
-          </span>
         </button>
 
         <div className="my-auto text-2xl">
           <GoFileCode role="presentation" />
         </div>
         <div>
-          <div className="text-xl">
+          <div className="text-xl" id="debug-title">
             <FormattedMessage id="debug.title" />
           </div>
           <div className="text-base inline-flex">
@@ -65,6 +65,10 @@ const DebugMode = (): React.ReactNode => {
               className="underline decoration-gray-400 hover:decoration-2 hover:text-gray-400 transition duration-400 ease-in-out hover:decoration-inherit inline-flex focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               <FormattedMessage id="action.createBug" />
+              <span className="sr-only">
+                {' '}
+                (<FormattedMessage id="action.openNewTab" />)
+              </span>
               <GoBug role="presentation" className="ml-2 mt-1" size="18" />
             </a>
           </div>
@@ -129,7 +133,7 @@ const DebugMode = (): React.ReactNode => {
           </tbody>
         </table>
       </div>
-    </div>
+    </aside>
   );
 };
 

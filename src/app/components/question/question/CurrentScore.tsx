@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { FormattedMessage } from 'react-intl';
 import { useQuizContext } from '../../../../hooks/useQuizContext';
 import { addLeadingZero } from '../../../../utils/helpers';
 
@@ -10,13 +11,22 @@ const CurrentScore = (props: CurrentScoreType): React.ReactNode => {
   const { index } = props;
 
   const { totalQuestions } = useQuizContext();
+  const questionNb = index + 1;
 
   return (
     <div>
-      <span className="text-4xl font-medium text-natagora">
-        {addLeadingZero(index + 1)}
+      <span aria-hidden="true">
+        <span className="text-4xl font-medium text-natagora">
+          {addLeadingZero(questionNb)}
+        </span>
+        <span className="text-base text-slate-400">/{totalQuestions}</span>
       </span>
-      <span className="text-base text-slate-400">/{totalQuestions}</span>
+      <span className="sr-only">
+        <FormattedMessage
+          id="quiz.progress"
+          values={{ current: questionNb, total: totalQuestions }}
+        />
+      </span>
     </div>
   );
 };

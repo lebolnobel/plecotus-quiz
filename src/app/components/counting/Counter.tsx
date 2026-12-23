@@ -27,6 +27,7 @@ const Counter = (props: CounterType): React.ReactNode => {
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault(); // Avoid scrolling the page on Space
       handleBlur();
     } else if (event.key === 'Escape') {
       setIsEditing(false);

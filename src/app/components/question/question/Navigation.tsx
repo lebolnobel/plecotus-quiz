@@ -20,6 +20,7 @@ const QuizNavigation = (props: QuizNavigationType): React.ReactNode => {
         <button
           type="button"
           aria-label={intl.formatMessage({ id: 'aria.reset' })}
+          aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.R' })}
           onClick={onReset}
           className="relative inline-flex px-3 py-2 font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow focus:outline-none focus:ring-2 focus:ring-natagora/40 sm:px-6"
         >
@@ -42,6 +43,7 @@ const QuizNavigation = (props: QuizNavigationType): React.ReactNode => {
           className="inline-flex px-3 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow relative focus:outline-none focus:ring-2 focus:ring-natagora/40 sm:px-6"
           type="button"
           aria-label={intl.formatMessage({ id: 'aria.next' })}
+          aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.N' })}
           onClick={onNext}
         >
           <FormattedMessage id="action.next" />

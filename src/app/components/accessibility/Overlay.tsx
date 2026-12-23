@@ -12,7 +12,9 @@ const Overlay = (props: OverlayType): React.ReactNode => {
 
   const { showOverlays } = useShortcuts(onAction, keyCode);
 
-  return (showOverlays && children) || null;
+  if (!showOverlays || !children) return null;
+
+  return <span aria-hidden="true">{children}</span>;
 };
 
 export default Overlay;

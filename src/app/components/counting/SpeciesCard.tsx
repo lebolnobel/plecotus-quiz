@@ -30,6 +30,7 @@ const SpeciesCounter = (props: SpeciesCounterProps): React.ReactNode => {
             <NavLink
               to={`/species/${speciesId}`}
               title={intl.formatMessage({ id: 'counting.speciesInfo' })}
+              aria-label={intl.formatMessage({ id: 'counting.speciesInfo' })}
               className="absolute bottom-1 right-1 rounded-full text-gray-200 bg-white/20 hover:bg-white/30 p-1 transition-colors focus:outline-none focus:ring-4 focus:ring-natagora/40"
             >
               <FaInfoCircle role="presentation" className="h-4 w-4" />

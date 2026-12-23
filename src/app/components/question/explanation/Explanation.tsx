@@ -22,6 +22,11 @@ const Explanation = (props: ExplanationType): React.ReactNode => {
   const { rightAnswer, value, onNext, onReset } = props;
 
   const intl = useIntl();
+  const resultRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    resultRef.current?.focus({ preventScroll: true });
+  }, []);
 
   const isCorrect = rightAnswer === value;
   const abbr = rightAnswer;
@@ -55,7 +60,11 @@ const Explanation = (props: ExplanationType): React.ReactNode => {
                   onClick={onReset}
                 />
 
-                <div className="flex flex-row gap-5 justify-center items-center px-5 w-full h-full text-left z-1">
+                <div
+                  ref={resultRef}
+                  tabIndex={-1}
+                  className="flex flex-row gap-5 justify-center items-center px-5 w-full h-full text-left z-1 outline-none"
+                >
                   <div className="my-auto text-2xl">
                     {isCorrect ? (
                       <GoCheckCircle role="presentation" size="56" />

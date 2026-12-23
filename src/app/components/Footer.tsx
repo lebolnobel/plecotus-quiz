@@ -17,7 +17,9 @@ const Footer = (): React.ReactNode => {
           values={{
             hearth: (
               <GoHeart
-                role="presentation"
+                role="img"
+                aria-hidden={false}
+                aria-label={intl.formatMessage({ id: 'footer.love' })}
                 className="inline-flex"
                 key="hearth"
               />
@@ -98,7 +100,12 @@ const Footer = (): React.ReactNode => {
       <div className="hidden sm:inline-flex">
         <kbd className="flex lowercase items-center justify-center px-1 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
           {isMac ? (
-            <MdKeyboardCommandKey />
+            <>
+              <MdKeyboardCommandKey />
+              <span className="sr-only">
+                <FormattedMessage id="shortcuts.CMD" />
+              </span>
+            </>
           ) : (
             <FormattedMessage id="shortcuts.CTRL" />
           )}
