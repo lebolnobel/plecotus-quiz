@@ -58,6 +58,9 @@ const pwaOpt: Partial<VitePWAOptions> = {
 
 export default defineConfig({
   plugins: [react(), VitePWA(pwaOpt)],
+  build: {
+    sourcemap: true,
+  },
   server: {
     port: 5001,
   },
