@@ -146,6 +146,10 @@ const Shortcuts = (): React.ReactNode => {
           event.preventDefault();
           toggleShortcutsMode && toggleShortcutsMode();
         }
+        if (event.key === 'Tab') {
+          event.preventDefault();
+          ref.current?.querySelector<HTMLElement>('button')?.focus();
+        }
       }
     };
 

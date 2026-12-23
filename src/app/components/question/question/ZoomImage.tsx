@@ -27,6 +27,10 @@ const ZoomImage = (props: ZoomImageType): React.ReactNode => {
         event.preventDefault();
         onClose();
       }
+      if (isOpen && event.key === 'Tab') {
+        event.preventDefault();
+        ref.current?.querySelector<HTMLElement>('button')?.focus();
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
