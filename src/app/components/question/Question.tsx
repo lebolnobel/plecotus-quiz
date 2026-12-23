@@ -37,6 +37,7 @@ const Question = (props: QuestionType): React.ReactNode => {
   const { toggleSettingsMode } = usePlecotusContext();
 
   React.useEffect(() => {
+    if (document.activeElement?.closest('[aria-modal="true"]')) return;
     ref?.current?.focus();
   }, [currentQuestion]);
 

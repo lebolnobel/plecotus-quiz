@@ -3,6 +3,7 @@ import {
   GoArrowDown,
   GoArrowUp,
   GoBeaker,
+  GoCheck,
   GoGear,
   GoHash,
   GoNumber,
@@ -18,15 +19,27 @@ type OptionsType = {
   name: string;
   displayName: string | React.ReactNode;
   icon: React.ReactNode;
-  switch?: React.ReactNode;
+  role: 'menuitemcheckbox' | 'menuitemradio';
+  checked: boolean;
   onClick: () => void;
 };
 
+const Switch = (props: { checked: boolean }): React.ReactNode => (
+  <span
+    aria-hidden="true"
+    className={`relative inline-flex w-9 h-5 rounded-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all ${
+      props.checked
+        ? 'bg-natagora after:translate-x-full rtl:after:-translate-x-full after:border-white'
+        : 'bg-gray-200 after:border-gray-300'
+    }`}
+  ></span>
+);
+
 const QuizSettings = (): React.ReactNode => {
   const ref = React.useRef<HTMLDivElement | null>(null);
-  const displayRef = React.useRef<HTMLInputElement>(null);
-  const answerRef = React.useRef<HTMLInputElement>(null);
-  const nbChoicesRef = React.useRef<HTMLInputElement>(null);
+  const menuRef = React.useRef<HTMLUListElement | null>(null);
+  const closeRef = React.useRef<HTMLButtonElement | null>(null);
+
   const intl = useIntl();
 
   const [index, setIndex] = React.useState(0);
@@ -36,6 +49,7 @@ const QuizSettings = (): React.ReactNode => {
     display,
     selectToAnswerMode,
     nbChoices,
+    totalQuestions,
     toggleDisplay,
     toggleSelectToAnswer,
     toggleNbChoices,
@@ -48,124 +62,47 @@ const QuizSettings = (): React.ReactNode => {
         name: 'advanced-name',
         displayName: <FormattedMessage id="settings.advancedName" />,
         icon: <GoBeaker role="presentation" />,
-        switch: (
-          <label className="inline-flex items-center cursor-pointer">
-            <input
-              ref={displayRef}
-              type="checkbox"
-              className="sr-only peer"
-              checked={display === ABBR}
-              tabIndex={-1}
-              onChange={() => {
-                !!toggleDisplay && toggleDisplay();
-              }}
-            />
-            <div
-              onClick={() => displayRef.current?.click()}
-              className="relative w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-natagora/40 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-natagora"
-            ></div>
-          </label>
-        ),
-        onClick: () => {
-          displayRef.current?.click();
-        },
+        role: 'menuitemcheckbox',
+        checked: display === ABBR,
+        onClick: () => !!toggleDisplay && toggleDisplay(),
       },
       {
         name: 'advanced-answer',
         displayName: <FormattedMessage id="settings.advancedAnswer" />,
         icon: <GoBeaker role="presentation" />,
-        switch: (
-          <label className="inline-flex items-center cursor-pointer">
-            <input
-              ref={answerRef}
-              type="checkbox"
-              className="sr-only peer"
-              checked={selectToAnswerMode}
-              tabIndex={-1}
-              onChange={() => {
-                !!toggleSelectToAnswer && toggleSelectToAnswer();
-              }}
-            />
-            <div
-              onClick={() => answerRef.current?.click()}
-              className="relative w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-natagora/40 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-natagora"
-            ></div>
-          </label>
-        ),
-        onClick: () => {
-          answerRef.current?.click();
-        },
+        role: 'menuitemcheckbox',
+        checked: selectToAnswerMode,
+        onClick: () => !!toggleSelectToAnswer && toggleSelectToAnswer(),
       },
       {
         name: 'nb-questions',
         displayName: <FormattedMessage id="settings.modeFourQuestions" />,
         icon: <GoHash role="presentation" />,
-        switch: (
-          <label className="inline-flex items-center cursor-pointer">
-            <input
-              ref={nbChoicesRef}
-              type="checkbox"
-              className="sr-only peer"
-              checked={nbChoices === FOUR_CHOICES}
-              tabIndex={-1}
-              onChange={() => {
-                !!toggleNbChoices && toggleNbChoices();
-              }}
+        role: 'menuitemcheckbox',
+        checked: nbChoices === FOUR_CHOICES,
+        onClick: () => !!toggleNbChoices && toggleNbChoices(),
+      },
+      ...[10, 25, 50].map(
+        (nb): OptionsType => ({
+          name: `question-${nb}`,
+          displayName: (
+            <FormattedMessage
+              id="settings.nb"
+              values={{ nb: <strong>{nb}</strong> }}
             />
-            <div
-              onClick={() => nbChoicesRef.current?.click()}
-              className="relative w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-natagora/40 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-natagora"
-            ></div>
-          </label>
-        ),
-        onClick: () => {
-          nbChoicesRef.current?.click();
-        },
-      },
-      {
-        name: 'question-10',
-        displayName: (
-          <FormattedMessage
-            id="settings.nb"
-            values={{ nb: <strong>10</strong> }}
-          />
-        ),
-        icon: <GoNumber role="presentation" />,
-        onClick: () => {
-          !!setQuestions && setQuestions(10);
-        },
-      },
-      {
-        name: 'question-25',
-        displayName: (
-          <FormattedMessage
-            id="settings.nb"
-            values={{ nb: <strong>25</strong> }}
-          />
-        ),
-        icon: <GoNumber role="presentation" />,
-        onClick: () => {
-          !!setQuestions && setQuestions(25);
-        },
-      },
-      {
-        name: 'question-50',
-        displayName: (
-          <FormattedMessage
-            id="settings.nb"
-            values={{ nb: <strong>50</strong> }}
-          />
-        ),
-        icon: <GoNumber role="presentation" />,
-        onClick: () => {
-          !!setQuestions && setQuestions(50);
-        },
-      },
+          ),
+          icon: <GoNumber role="presentation" />,
+          role: 'menuitemradio',
+          checked: totalQuestions === nb,
+          onClick: () => !!setQuestions && setQuestions(nb),
+        }),
+      ),
     ],
     [
       display,
       nbChoices,
       selectToAnswerMode,
+      totalQuestions,
       toggleDisplay,
       toggleSelectToAnswer,
       toggleNbChoices,
@@ -182,21 +119,31 @@ const QuizSettings = (): React.ReactNode => {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (showSettings) {
+        const isMenuFocused = document.activeElement === menuRef.current;
+
         if (event.key === 'Escape') {
           event.preventDefault();
           toggleSettingsMode && toggleSettingsMode();
+        } else if (event.key === 'Tab') {
+          event.preventDefault();
+          (isMenuFocused ? closeRef : menuRef).current?.focus();
         } else if (event.key === 'ArrowUp') {
           event.preventDefault();
+          menuRef.current?.focus(); // Arrows always navigate the list
           setIndex((prevIndex) =>
             prevIndex > 0 ? prevIndex - 1 : options.length - 1,
           );
         } else if (event.key === 'ArrowDown') {
           event.preventDefault();
+          menuRef.current?.focus(); // Arrows always navigate the list
           setIndex((prevIndex) =>
             prevIndex < options.length - 1 ? prevIndex + 1 : 0,
           );
-        } else if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
+        } else if (
+          (event.key === 'Enter' || event.key === ' ') &&
+          isMenuFocused
+        ) {
+          event.preventDefault(); // Avoid scrolling the page on Space
           options[index].onClick();
         }
       }
@@ -212,6 +159,7 @@ const QuizSettings = (): React.ReactNode => {
   }, [options, index, showSettings, toggleSettingsMode]);
 
   React.useEffect(() => {
+    if (showSettings) menuRef.current?.focus();
     return () => setIndex(0);
   }, [showSettings]);
 
@@ -220,78 +168,92 @@ const QuizSettings = (): React.ReactNode => {
   return (
     <div className="fixed inset-0 bg-gray-900 bg-opacity-50 z-40 text-base">
       <div className="fixed inset-0 flex items-center justify-center z-50 mx-6">
-        <div
-          ref={ref}
-          role="dialog"
-          className="items-center justify-center shadow-lg max-w-xl w-full"
-        >
-          <div className="max-w-xl mx-auto overflow-hidden transition-all transform bg-white divide-y divide-gray-100 shadow-2xl rounded-xl ring-1 ring-black ring-opacity-5">
-            <button
-              type="button"
-              aria-label={intl.formatMessage({ id: 'aria.close' })}
-              autoFocus
-              onClick={toggleSettingsMode}
-              className="absolute top-3 end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
-            >
-              <GoX role="presentation" size="24" />
-              <span className="sr-only">
-                <FormattedMessage id="action.closePopup" />
-              </span>
-            </button>
-            <div className="p-4">
-              <div className="flex flex-row items-center text-left">
-                <div className="text-2xl pr-4">
-                  <GoGear role="presentation" size="24" />
-                </div>
-                <div>
-                  <h3 className="flex-auto text-2xl font-medium text-slate-900 uppercase">
-                    <FormattedMessage id="action.settings" />
-                  </h3>
-                </div>
-              </div>
+        <div className="items-center justify-center shadow-lg max-w-lg w-full">
+          <div
+            ref={ref}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="settings-title"
+            className="max-w-xl mx-auto overflow-hidden transition-all transform bg-white divide-y divide-gray-100 shadow-2xl rounded-xl ring-1 ring-black ring-opacity-5"
+          >
+            <div className="relative bg-gray-50">
+              <GoGear
+                role="presentation"
+                className="pointer-events-none absolute top-3.5 left-4 h-5 w-5 text-gray-400"
+              />
+              <h3
+                id="settings-title"
+                className="flex items-center h-12 pl-11 pr-12 text-gray-800"
+              >
+                <FormattedMessage id="action.settings" />
+              </h3>
+              <button
+                ref={closeRef}
+                type="button"
+                aria-label={intl.formatMessage({ id: 'aria.close' })}
+                onClick={toggleSettingsMode}
+                className="absolute top-2 right-2 w-8 h-8 inline-flex justify-center items-center rounded-lg text-gray-400 hover:bg-gray-200 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              >
+                <GoX role="presentation" className="h-5 w-5" />
+              </button>
             </div>
 
             <ul
-              className="p-3 space-y-2 overflow-y-auto max-h-96 scroll-py-3"
-              id="options"
-              role="listbox"
+              ref={menuRef}
+              className="p-3 space-y-2 overflow-y-auto max-h-96 scroll-py-3 focus:outline-none"
+              role="menu"
+              aria-labelledby="settings-title"
+              aria-activedescendant={`settings-option-${index}`}
+              tabIndex={0}
             >
-              {options.map((option, optIndex) => {
-                return (
-                  <li
-                    className={`p-3 text-gray-500 duration-200 select-none group rounded-xl hover:text-natagora hover:bg-gray-50 ${index === optIndex ? 'text-natagora bg-gray-50' : ''} cursor-pointer flex`}
-                    id={`option-${optIndex}`}
-                    key={`option-${option.name}`}
-                    onClick={(e) => {
-                      if (!(e.target instanceof HTMLInputElement)) {
-                        option.onClick?.();
-                      }
-                    }}
-                  >
-                    <span className="pt-0.5">{option.icon}</span>
+              {options.map((option, optIndex) => (
+                <li
+                  className={`p-3 text-gray-500 duration-200 select-none group rounded-xl hover:text-natagora hover:bg-gray-50 ${index === optIndex ? 'text-natagora bg-gray-50' : ''} cursor-pointer flex items-center`}
+                  id={`settings-option-${optIndex}`}
+                  key={`option-${option.name}`}
+                  role={option.role}
+                  aria-checked={option.checked}
+                  onClick={() => {
+                    setIndex(optIndex);
+                    option.onClick();
+                  }}
+                >
+                  <span>{option.icon}</span>
 
-                    <span className="flex-auto ml-4 text-sm">
-                      {option.displayName}
-                    </span>
+                  <span className="flex-auto ml-4 text-sm">
+                    {option.displayName}
+                  </span>
 
-                    {option.switch}
-                  </li>
-                );
-              })}
+                  {option.role === 'menuitemcheckbox' ? (
+                    <Switch checked={option.checked} />
+                  ) : (
+                    option.checked && <GoCheck className="h-5 w-5" />
+                  )}
+                </li>
+              ))}
             </ul>
 
             <div className="hidden sm:flex flex-wrap items-center bg-gray-100 py-2.5 px-4 text-xs text-gray-400">
               <kbd className="px-1 py-1 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
                 <IoReturnDownBack />
+                <span className="sr-only">
+                  <FormattedMessage id="shortcuts.enter" />
+                </span>
               </kbd>
               <span>
                 <FormattedMessage id="settings.select" />
               </span>
               <kbd className="px-1 py-1 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
                 <GoArrowDown role="presentation" />
+                <span className="sr-only">
+                  <FormattedMessage id="shortcuts.arrowDown" />
+                </span>
               </kbd>
               <kbd className="px-1 py-1 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
                 <GoArrowUp role="presentation" />
+                <span className="sr-only">
+                  <FormattedMessage id="shortcuts.arrowUp" />
+                </span>
               </kbd>
               <span>
                 <FormattedMessage id="settings.navigate" />
