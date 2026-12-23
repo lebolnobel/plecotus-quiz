@@ -2,18 +2,8 @@ export function generateFingerprint() {
   const userAgent = navigator.userAgent;
   const platform = navigator.platform;
   const language = navigator.language;
-  const screenResolution = `${screen.width}x${screen.height}`;
-  const colorDepth = screen.colorDepth;
-  const timezoneOffset = new Date().getTimezoneOffset();
-  const plugins = Array.from(navigator.plugins)
-    .map((plugin) => plugin.name)
-    .join(',');
 
-  const hasTouchSupport = 'ontouchstart' in window;
-  const hardwareConcurrency = navigator.hardwareConcurrency || 'unknown';
-  const maxTouchPoints = navigator.maxTouchPoints || 0;
-
-  const fingerprintString = `${userAgent}|${platform}|${language}|${screenResolution}|${colorDepth}|${timezoneOffset}|${plugins}|${hasTouchSupport}|${hardwareConcurrency}|${maxTouchPoints}`;
+  const fingerprintString = `${userAgent}|${platform}|${language}}`;
   const fingerprint = hashString(fingerprintString);
 
   return fingerprint;
