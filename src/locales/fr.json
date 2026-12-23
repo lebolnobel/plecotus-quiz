@@ -90,6 +90,8 @@
     "total": "Nombre total d'individus",
     "reset": "Réinitialiser",
     "resetConfirm": "Réinitialiser tous les compteurs ?",
+    "resetConfirmText": "Tous les comptages enregistrés seront remis à zéro. Cette action est irréversible.",
+    "cancel": "Annuler",
     "storageError": "Impossible de sauvegarder les comptages sur cet appareil.",
     "speciesInfo": "En savoir plus",
     "increase": "Ajouter un individu",

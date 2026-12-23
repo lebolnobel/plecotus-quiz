@@ -1,8 +1,9 @@
 import * as React from 'react';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 import { species } from '../../utils/species';
 import { RiResetLeftLine } from 'react-icons/ri';
 import SpeciesCounter from '../components/counting/SpeciesCard';
+import ResetConfirmModal from '../components/counting/ResetConfirmModal';
 import useLocalStorage from '../../hooks/useLocalStorage';
 
 type SpeciesCounts = Record<string, number>;
@@ -14,7 +15,8 @@ const createEmptyCounts = (): SpeciesCounts =>
   }, {});
 
 const Counting = (): React.ReactNode => {
-  const intl = useIntl();
+  const [isResetModalOpen, setIsResetModalOpen] = React.useState(false);
+
   const [counts, setCounts] = useLocalStorage(
     'plecotus-species-counts',
     createEmptyCounts(),
@@ -31,9 +33,8 @@ const Counting = (): React.ReactNode => {
   };
 
   const resetCounts = () => {
-    if (window.confirm(intl.formatMessage({ id: 'counting.resetConfirm' }))) {
-      setCounts(createEmptyCounts());
-    }
+    setCounts(createEmptyCounts());
+    setIsResetModalOpen(false);
   };
 
   return (
@@ -63,13 +64,19 @@ const Counting = (): React.ReactNode => {
       <div className="mt-8 mb-4 text-center">
         <button
           type="button"
-          onClick={resetCounts}
+          onClick={() => setIsResetModalOpen(true)}
           className="px-6 py-2 font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
         >
           <FormattedMessage id="counting.reset" />
           <RiResetLeftLine role="presentation" className="ml-2 mt-1 inline" />
         </button>
       </div>
+
+      <ResetConfirmModal
+        isOpen={isResetModalOpen}
+        onConfirm={resetCounts}
+        onClose={() => setIsResetModalOpen(false)}
+      />
     </section>
   );
 };

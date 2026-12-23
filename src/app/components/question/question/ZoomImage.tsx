@@ -59,12 +59,13 @@ const ZoomImage = (props: ZoomImageType): React.ReactNode => {
             <button
               type="button"
               aria-label={intl.formatMessage({ id: 'aria.close' })}
-              autoFocus
               onClick={onClose}
               className="absolute top-3 end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              autoFocus
             >
               <GoX role="presentation" size="24" />
             </button>
+
             <div className="p-4">
               <div className="flex flex-row items-center text-left">
                 <div className="text-2xl pr-4">

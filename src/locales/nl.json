@@ -90,6 +90,8 @@
     "total": "Totaal aantal individuen",
     "reset": "Opnieuw instellen",
     "resetConfirm": "Alle tellers opnieuw instellen?",
+    "resetConfirmText": "Alle opgeslagen tellingen worden op nul gezet. Deze actie kan niet ongedaan worden gemaakt.",
+    "cancel": "Annuleren",
     "storageError": "De tellingen konden niet op dit apparaat worden opgeslagen.",
     "speciesInfo": "Meer informatie",
     "increase": "Een individu toevoegen",
