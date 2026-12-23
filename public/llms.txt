@@ -13,3 +13,4 @@ Entrainez-vous à identifier les Chauves-souris dans toutes les conditions. À l
 - [Page d'accueil](https://plecotus.netlify.app/) : Explique le fonctionnement de l'application
 - [Quiz](https://plecotus.netlify.app/quiz) : Lance le quiz pour revoir les critères d'identification.
 - [Counting](https://plecotus.netlify.app/counting) : Permet d'encoder vos découvertes du jour.
+- [Learn](https://plecotus.netlify.app/learn) : Comprendre comment identifier les espèces en hibernation.
