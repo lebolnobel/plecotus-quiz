@@ -29,6 +29,7 @@ export const K_question = '?';
 // Shortcuts
 // Note for developper: here, we use KeyCode instead of Key (since we're manipulating with "alt")
 export const K_H = 'KeyH'; // Home
+export const K_C = 'KeyC'; // Counting
 export const K_1 = 'Digit1'; // Ressources
 export const K_2 = 'Digit2'; // About
 // Quiz

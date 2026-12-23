@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { K_1, K_2, K_H, K_Q, K_S } from '../utils/constants';
+import { K_1, K_2, K_C, K_H, K_Q, K_S } from '../utils/constants';
 import { usePlecotusContext } from './usePlecotusContext';
 
 type UseShortcutsReturnType = {
@@ -21,15 +21,19 @@ function useShortcuts(
       if (event.altKey) {
         setShowOverlays(true);
 
+        console.log('event.code', event.code);
         switch (event.code) {
           // Generic shortcuts (nav), available across the whole app
           case K_H: // Home
             event.preventDefault();
             navigate('/');
             break;
+          case K_C:
+            event.preventDefault();
+            navigate('/counting');
+            break;
           case K_1:
             event.preventDefault();
-            //   navigate('/resources');
             navigate('/learn');
             break;
           case K_2:

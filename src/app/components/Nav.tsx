@@ -111,8 +111,14 @@ const Nav = (): React.ReactNode => {
                 to="/counting"
                 className={({ isActive }) => className(isActive)}
                 title={intl.formatMessage({ id: 'menu.counting' })}
+                aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.C' })}
               >
                 <FormattedMessage id="menu.counting" />
+                <Overlay>
+                  <div className="overlay absolute top-0 inset-x-2/4 bg-gray-200 w-8 text-center text-natagora py-1 px-2 -ml-4 mt-1 rounded">
+                    <FormattedMessage id="shortcuts.C" />
+                  </div>
+                </Overlay>
               </NavLink>
             </li>
             <li className="relative">
