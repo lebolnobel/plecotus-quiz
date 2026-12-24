@@ -96,7 +96,8 @@
     "speciesInfo": "Meer informatie",
     "increase": "Een individu toevoegen",
     "decrease": "Een individu verwijderen",
-    "countForSpecies": "Aantal individuen"
+    "countForSpecies": "Aantal individuen",
+    "editCount": "Aantal wijzigen"
   },
   "image": {
     "play": "Jouw beurt!",

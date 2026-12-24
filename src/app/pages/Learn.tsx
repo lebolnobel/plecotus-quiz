@@ -41,7 +41,7 @@ const Learn = (): React.ReactNode => {
                     }
                     alt=""
                     title={species[sp].name}
-                    className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-125"
+                    className="w-full h-full object-cover transition-transform motion-reduce:transition-none duration-200 group-hover:scale-125 motion-reduce:group-hover:scale-100"
                     loading="lazy"
                   />
 
@@ -91,18 +91,13 @@ const Learn = (): React.ReactNode => {
                         <span className="sr-only">
                           (<FormattedMessage id="action.openNewTab" />)
                         </span>
-                        <GoArrowRight
-                          role="presentation"
-                          size="24"
-                          className="ml-2 inline-flex"
-                        />
+                        <GoArrowRight size="24" className="ml-2 inline-flex" />
                       </a>
                     </div>
                   </div>
                 </div>
                 <figure
                   className="hidden sm:block sm:col-span-3 text-center mx-auto w-full"
-                  role="presentation"
                 >
                   <img
                     src="./assets/img/resources/memo.png"

@@ -26,10 +26,7 @@ const About = (): React.ReactNode => {
           </div>
 
           <div className="text-center mx-auto w-3/4 mt-6 mb-12">
-            <figure
-              className="flex text-center mx-auto w-full"
-              role="presentation"
-            >
+            <figure className="flex text-center mx-auto w-full">
               <img
                 src="./assets/img/resources/quiz-app.avif"
                 alt={intl.formatMessage({ id: 'img.quizApp' })}
@@ -47,7 +44,7 @@ const About = (): React.ReactNode => {
               >
                 <FormattedMessage id="action.launch" />
 
-                <GoArrowRight role="presentation" size="24" className="ml-2" />
+                <GoArrowRight size="24" className="ml-2" />
                 <Overlay>
                   <div className="overlay absolute top-0 inset-x-2/4 bg-gray-200 w-8 text-center text-natagora py-1 px-2 -ml-4 mt-1 rounded">
                     <FormattedMessage id="shortcuts.S" />
@@ -75,7 +72,7 @@ const About = (): React.ReactNode => {
                     <a
                       href="https://lionellebon.be"
                       title="Lionel Lebon"
-                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition motion-reduce:transition-none duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                     >
                       Lionel Lebon
                     </a>
@@ -86,7 +83,7 @@ const About = (): React.ReactNode => {
                       title={intl.formatMessage({
                         id: 'natagora.plecotusLong',
                       })}
-                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition motion-reduce:transition-none duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                     >
                       Plecotus
                     </a>
@@ -95,7 +92,7 @@ const About = (): React.ReactNode => {
                     <a
                       href="https://www.natagora.be/"
                       title={intl.formatMessage({ id: 'natagora.natagora' })}
-                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition motion-reduce:transition-none duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                     >
                       Natagora
                     </a>
@@ -104,7 +101,7 @@ const About = (): React.ReactNode => {
                     <a
                       href="https://github.com/lebolnobel/plecotus-quiz"
                       title={intl.formatMessage({ id: 'links.github' })}
-                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition motion-reduce:transition-none duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                     >
                       GitHub
                     </a>
@@ -113,7 +110,7 @@ const About = (): React.ReactNode => {
                     <a
                       href="https://lebol.notion.site/Plecotus-FCH-2023-2024-Rapport-d-activit-9c76378b950d4287bd112ecbe8a6733b?pvs=74"
                       title={intl.formatMessage({ id: 'about.tfe' })}
-                      className="underline italic text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                      className="underline italic text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition motion-reduce:transition-none duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                     >
                       rapport d'activité (fr)
                     </a>
@@ -129,7 +126,7 @@ const About = (): React.ReactNode => {
                     <NavLink
                       to="/learn"
                       title={intl.formatMessage({ id: 'action.learn' })}
-                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition motion-reduce:transition-none duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                     >
                       <FormattedMessage id="about.learn" />
                     </NavLink>
@@ -145,7 +142,7 @@ const About = (): React.ReactNode => {
                     <a
                       href="https://forms.gle/1cRnvvpNi1CD9hLm9"
                       title={intl.formatMessage({ id: 'links.feedback' })}
-                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                      className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition motion-reduce:transition-none duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                     >
                       <FormattedMessage id="about.feedback" />
                     </a>
@@ -179,14 +176,11 @@ const About = (): React.ReactNode => {
               </p>
 
               <div className="flex flex-col sm:flex-row space-y-8 sm:space-y-0 mt-8">
-                <figure
-                  className="text-center mx-auto px-8 w-48"
-                  role="presentation"
-                >
+                <figure className="text-center mx-auto px-8 w-48">
                   <a
                     href="https://plecotus.natagora.be"
                     title={intl.formatMessage({ id: 'natagora.plecotus' })}
-                    className="inline-flex flex-col items-center justify-center rounded-md p-2 text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natagora/40 focus-visible:ring-offset-2"
+                    className="inline-flex flex-col items-center justify-center rounded-md p-2 text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition motion-reduce:transition-none duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   >
                     <img
                       src="./assets/img/plecotus/logo.svg"
@@ -201,14 +195,11 @@ const About = (): React.ReactNode => {
                   </a>
                 </figure>
 
-                <figure
-                  className="text-center mx-auto px-8 w-48"
-                  role="presentation"
-                >
+                <figure className="text-center mx-auto px-8 w-48">
                   <a
                     href="https://www.natagora.be"
                     title={intl.formatMessage({ id: 'natagora.natagora' })}
-                    className="inline-flex flex-col items-center justify-center rounded-md p-2 text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natagora/40 focus-visible:ring-offset-2"
+                    className="inline-flex flex-col items-center justify-center rounded-md p-2 text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition motion-reduce:transition-none duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   >
                     <img
                       src="./assets/img/natagora/logo.png"

@@ -47,7 +47,7 @@ const Species = (): React.ReactNode => {
                 className={`w-full h-full object-cover ${
                   prefersReducedMotion
                     ? ''
-                    : 'transition-transform duration-200 group-hover:scale-125'
+                    : 'transition-transform motion-reduce:transition-none duration-200 group-hover:scale-125 motion-reduce:group-hover:scale-100'
                 }`}
               />
 
@@ -147,7 +147,7 @@ const Species = (): React.ReactNode => {
               title={intl.formatMessage({ id: 'learn.back' })}
               className="px-6 py-2 inline-flex font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
-              <GoArrowLeft role="presentation" size="24" className="mr-2" />
+              <GoArrowLeft size="24" className="mr-2" />
 
               <FormattedMessage id="learn.back" />
             </NavLink>

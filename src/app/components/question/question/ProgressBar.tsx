@@ -16,7 +16,7 @@ const ProgressBar = (props: ProgressBarType): React.ReactNode => {
 
   return (
     <div
-      className="h-[2px] w-[0%] bg-natagora transition-all duration-200 fixed z-40 top-0 left-0"
+      className="h-[2px] w-[0%] bg-natagora transition-all motion-reduce:transition-none duration-200 fixed z-40 top-0 left-0"
       style={{ width: `${width}%` }}
       role="progressbar"
       aria-label={intl.formatMessage({ id: 'quiz.quiz' })}

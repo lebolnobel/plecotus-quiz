@@ -16,7 +16,19 @@ const Counter = (props: CounterType): React.ReactNode => {
   const [isEditing, setIsEditing] = React.useState(false);
   const [inputValue, setInputValue] = React.useState(String(count));
 
-  const handleBlur = () => {
+  const countRef = React.useRef<HTMLButtonElement | null>(null);
+  // Set when the edition is left with the keyboard (Enter / Escape): the input
+  // is removed from the DOM, the focus must go back to the count
+  const restoreFocus = React.useRef(false);
+
+  React.useEffect(() => {
+    if (!isEditing && restoreFocus.current) {
+      restoreFocus.current = false;
+      countRef.current?.focus();
+    }
+  }, [isEditing]);
+
+  const save = () => {
     const newValue = Math.max(0, parseInt(inputValue) || 0);
 
     onChange(newValue);
@@ -25,11 +37,19 @@ const Counter = (props: CounterType): React.ReactNode => {
     setInputValue(String(newValue));
   };
 
+  const handleBlur = () => {
+    // Already handled by the keyboard (the input is removed from the DOM)
+    if (restoreFocus.current) return;
+    save();
+  };
+
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault(); // Avoid scrolling the page on Space
-      handleBlur();
+      restoreFocus.current = true;
+      save();
     } else if (event.key === 'Escape') {
+      restoreFocus.current = true;
       setIsEditing(false);
       setInputValue(String(count));
     }
@@ -50,7 +70,7 @@ const Counter = (props: CounterType): React.ReactNode => {
         aria={intl.formatMessage({ id: 'counting.decrease' })}
         disabled={count <= 0}
       >
-        <FaMinus role="presentation" className="text-natagora" />
+        <FaMinus className="text-natagora" />
       </CounterButton>
 
       {isEditing ? (
@@ -65,15 +85,16 @@ const Counter = (props: CounterType): React.ReactNode => {
           onBlur={handleBlur}
           onKeyDown={handleKeyDown}
           aria-label={intl.formatMessage({ id: 'counting.countForSpecies' })}
-          className="w-11 h-11 text-center font-medium bg-gray-100 border rounded focus:outline-none focus:ring-2 focus:ring-natagora/30"
+          className="w-11 h-11 text-center font-medium bg-gray-100 border rounded focus:outline-none focus:ring-2 focus:ring-natagora/40"
           autoFocus
         />
       ) : (
         <button
+          ref={countRef}
           type="button"
           onClick={handleChange}
-          aria-label={intl.formatMessage({ id: 'counting.editCount' })}
-          className="w-11 h-11 text-center font-medium hover:bg-gray-100 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-natagora/30"
+          aria-label={`${intl.formatMessage({ id: 'counting.editCount' })} (${count})`}
+          className="w-11 h-11 text-center font-medium hover:bg-gray-100 rounded transition-colors motion-reduce:transition-none focus:outline-none focus:ring-2 focus:ring-natagora/40"
         >
           {count}
         </button>
@@ -83,7 +104,7 @@ const Counter = (props: CounterType): React.ReactNode => {
         aria={intl.formatMessage({ id: 'counting.increase' })}
         onClick={handleMore}
       >
-        <FaPlus role="presentation" className="text-natagora" />
+        <FaPlus className="text-natagora" />
       </CounterButton>
     </div>
   );

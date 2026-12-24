@@ -39,7 +39,7 @@ const QuizChoiceItem = (props: QuizAnswerType): React.ReactNode => {
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onClick={onChange}
-      className={`mb-3 focus:outline-none focus:ring-2 focus:ring-natagora/40 cursor-pointer rounded-md border border-slate-300 border-primary border-opacity-[0.5] transition-colors ${
+      className={`mb-3 focus:outline-none focus:ring-2 focus:ring-natagora/40 cursor-pointer rounded-md border border-slate-300 border-primary border-opacity-[0.5] transition-colors motion-reduce:transition-none ${
         isSelected
           ? 'bg-natagora/10 ring-2 ring-natagora/40'
           : 'hover:bg-accent hover:shadow hover:bg-primary hover:text-accent hover:bg-slate-100'
@@ -63,7 +63,7 @@ const QuizChoiceItem = (props: QuizAnswerType): React.ReactNode => {
               <br />
               <span className="inline-flex text-slate-400 text-sm">
                 {species.displayName}
-                <GoDotFill role="presentation" size="4" className="mx-2 mt-2" />
+                <GoDotFill size="4" className="mx-2 mt-2" />
                 {id}
               </span>
             </>

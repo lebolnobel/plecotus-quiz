@@ -24,9 +24,9 @@ const ErrorPage = (): React.ReactNode => {
     <section>
       <div className="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
         <div className="mx-auto max-w-screen-sm text-center">
-          <h1 className="mb-4 text-7xl font-extrabold">
+          <h2 className="mb-4 text-7xl font-extrabold">
             <FormattedMessage id="error.title" />
-          </h1>
+          </h2>
           <p className="mb-4 text-2xl font-semibold text-gray-900">
             <FormattedMessage id="error.subtitle" />
           </p>

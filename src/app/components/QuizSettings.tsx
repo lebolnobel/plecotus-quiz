@@ -1,4 +1,5 @@
 import * as React from 'react';
+import useRestoreFocus from '../../hooks/useRestoreFocus';
 import {
   GoArrowDown,
   GoArrowUp,
@@ -27,7 +28,7 @@ type OptionsType = {
 const Switch = (props: { checked: boolean }): React.ReactNode => (
   <span
     aria-hidden="true"
-    className={`relative inline-flex w-9 h-5 rounded-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all ${
+    className={`relative inline-flex w-9 h-5 rounded-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all motion-reduce:after:transition-none ${
       props.checked
         ? 'bg-natagora after:translate-x-full rtl:after:-translate-x-full after:border-white'
         : 'bg-gray-200 after:border-gray-300'
@@ -61,7 +62,7 @@ const QuizSettings = (): React.ReactNode => {
       {
         name: 'advanced-name',
         displayName: <FormattedMessage id="settings.advancedName" />,
-        icon: <GoBeaker role="presentation" />,
+        icon: <GoBeaker />,
         role: 'menuitemcheckbox',
         checked: display === ABBR,
         onClick: () => !!toggleDisplay && toggleDisplay(),
@@ -69,7 +70,7 @@ const QuizSettings = (): React.ReactNode => {
       {
         name: 'advanced-answer',
         displayName: <FormattedMessage id="settings.advancedAnswer" />,
-        icon: <GoBeaker role="presentation" />,
+        icon: <GoBeaker />,
         role: 'menuitemcheckbox',
         checked: selectToAnswerMode,
         onClick: () => !!toggleSelectToAnswer && toggleSelectToAnswer(),
@@ -77,26 +78,24 @@ const QuizSettings = (): React.ReactNode => {
       {
         name: 'nb-questions',
         displayName: <FormattedMessage id="settings.modeFourQuestions" />,
-        icon: <GoHash role="presentation" />,
+        icon: <GoHash />,
         role: 'menuitemcheckbox',
         checked: nbChoices === FOUR_CHOICES,
         onClick: () => !!toggleNbChoices && toggleNbChoices(),
       },
-      ...[10, 25, 50].map(
-        (nb): OptionsType => ({
-          name: `question-${nb}`,
-          displayName: (
-            <FormattedMessage
-              id="settings.nb"
-              values={{ nb: <strong>{nb}</strong> }}
-            />
-          ),
-          icon: <GoNumber role="presentation" />,
-          role: 'menuitemradio',
-          checked: totalQuestions === nb,
-          onClick: () => !!setQuestions && setQuestions(nb),
-        }),
-      ),
+      ...[10, 25, 50].map((nb): OptionsType => ({
+        name: `question-${nb}`,
+        displayName: (
+          <FormattedMessage
+            id="settings.nb"
+            values={{ nb: <strong>{nb}</strong> }}
+          />
+        ),
+        icon: <GoNumber />,
+        role: 'menuitemradio',
+        checked: totalQuestions === nb,
+        onClick: () => !!setQuestions && setQuestions(nb),
+      })),
     ],
     [
       display,
@@ -163,6 +162,9 @@ const QuizSettings = (): React.ReactNode => {
     return () => setIndex(0);
   }, [showSettings]);
 
+  // Give the focus back to the element which opened the modal
+  useRestoreFocus(!!showSettings);
+
   if (!showSettings) return null;
 
   return (
@@ -174,11 +176,10 @@ const QuizSettings = (): React.ReactNode => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="settings-title"
-            className="max-w-xl mx-auto overflow-hidden transition-all transform bg-white divide-y divide-gray-100 shadow-2xl rounded-xl ring-1 ring-black ring-opacity-5"
+            className="max-w-xl mx-auto overflow-hidden transition-all motion-reduce:transition-none transform bg-white divide-y divide-gray-100 shadow-2xl rounded-xl ring-1 ring-black ring-opacity-5"
           >
             <div className="relative bg-gray-50">
               <GoGear
-                role="presentation"
                 className="pointer-events-none absolute top-3.5 left-4 h-5 w-5 text-gray-400"
               />
               <h3
@@ -194,7 +195,7 @@ const QuizSettings = (): React.ReactNode => {
                 onClick={toggleSettingsMode}
                 className="absolute top-2 right-2 w-8 h-8 inline-flex justify-center items-center rounded-lg text-gray-400 hover:bg-gray-200 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
-                <GoX role="presentation" className="h-5 w-5" />
+                <GoX className="h-5 w-5" />
               </button>
             </div>
 
@@ -244,13 +245,13 @@ const QuizSettings = (): React.ReactNode => {
                 <FormattedMessage id="settings.select" />
               </span>
               <kbd className="px-1 py-1 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
-                <GoArrowDown role="presentation" />
+                <GoArrowDown />
                 <span className="sr-only">
                   <FormattedMessage id="shortcuts.arrowDown" />
                 </span>
               </kbd>
               <kbd className="px-1 py-1 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
-                <GoArrowUp role="presentation" />
+                <GoArrowUp />
                 <span className="sr-only">
                   <FormattedMessage id="shortcuts.arrowUp" />
                 </span>

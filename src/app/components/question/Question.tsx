@@ -1,6 +1,4 @@
 import React from 'react';
-import 'react-lazy-load-image-component/src/effects/blur.css';
-import { LazyLoadImage } from 'react-lazy-load-image-component';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { authors } from '../../../utils/images';
 import {
@@ -60,16 +58,15 @@ const Question = (props: QuestionType): React.ReactNode => {
         <FormattedMessage id="quiz.quizSubtitle" />
       </span>
       <figure className="overflow-hidden block outline-none">
-        <div className="text-center transition-all ease-in duration-150 rounded-lg cursor-pointer hover:scale-125 min-h-32">
-          <LazyLoadImage
+        <div className="text-center transition-all motion-reduce:transition-none ease-in duration-150 rounded-lg cursor-pointer hover:scale-125 motion-reduce:hover:scale-100 min-h-32">
+          <img
             key={currentImage.url}
             src={currentImage.url}
             alt={intl.formatMessage({ id: 'image.playDetail' })}
             title={intl.formatMessage({ id: 'image.playDetail' })}
-            placeholderSrc="/assets/img/resources/placeholder.jpg"
-            // Transition issue with LazyLoadImage
+            fetchPriority="high"
+            height="min-h-32"
             className="mx-auto rounded-lg h-auto max-h-80"
-            effect="blur"
             onClick={toggleEnlarged}
           />
         </div>
@@ -87,7 +84,7 @@ const Question = (props: QuestionType): React.ReactNode => {
             <FormattedMessage id="image.author" />
           </dt>
           <dd className="flex items-center text-natagora">
-            <GoPerson role="presentation" size="18" className="mr-2" />
+            <GoPerson size="18" className="mr-2" />
             <span>
               {!author ? (
                 <FormattedMessage id="image.unknownAuthor" />
@@ -101,13 +98,9 @@ const Question = (props: QuestionType): React.ReactNode => {
             <FormattedMessage id="image.location" />
           </dt>
           <dd className="flex items-center">
-            <GoDotFill
-              role="presentation"
-              size="6"
-              className="mx-3 text-gray-400"
-            />
+            <GoDotFill size="6" className="mx-3 text-gray-400" />
 
-            <GoLocation role="presentation" size="18" className="mr-2" />
+            <GoLocation size="18" className="mr-2" />
             {currentImage?.place || (
               <FormattedMessage id="image.unknownLocation" />
             )}
@@ -130,7 +123,6 @@ const Question = (props: QuestionType): React.ReactNode => {
               rel="noopener noreferrer"
             >
               <GoStop
-                role="presentation"
                 size="18"
                 className="cursor-pointer"
                 title={intl.formatMessage({ id: 'action.raiseError' })}
@@ -152,7 +144,6 @@ const Question = (props: QuestionType): React.ReactNode => {
               onClick={toggleSettingsMode}
             >
               <GoGear
-                role="presentation"
                 size="18"
                 className="cursor-pointer"
                 title={intl.formatMessage({ id: 'action.settings' })}
@@ -180,7 +171,6 @@ const Question = (props: QuestionType): React.ReactNode => {
               onClick={toggleEnlarged}
             >
               <GoScreenFull
-                role="presentation"
                 size="18"
                 className="cursor-pointer"
                 title={intl.formatMessage({ id: 'action.fullScreen' })}
@@ -210,7 +200,6 @@ const Question = (props: QuestionType): React.ReactNode => {
               onClick={onReset}
             >
               <GoMoveToStart
-                role="presentation"
                 size="18"
                 className="cursor-pointer"
                 title={intl.formatMessage({ id: 'action.reset' })}
@@ -236,7 +225,6 @@ const Question = (props: QuestionType): React.ReactNode => {
               onClick={onNext}
             >
               <GoArrowRight
-                role="presentation"
                 size="18"
                 className="cursor-pointer"
                 title={intl.formatMessage({ id: 'action.next' })}

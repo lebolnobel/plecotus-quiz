@@ -32,7 +32,7 @@ const Nav = (): React.ReactNode => {
       <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
         <NavLink
           to="/"
-          className="flex items-center space-x-3 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natagora/40"
+          className="flex items-center space-x-3 relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
         >
           <img
             src="/favicon.ico"
@@ -83,7 +83,7 @@ const Nav = (): React.ReactNode => {
                 aria-label={intl.formatMessage({ id: 'menu.home' })}
                 aria-keyshortcuts={intl.formatMessage({ id: 'shortcuts.H' })}
               >
-                <GoHome role="presentation" size="24" />
+                <GoHome size="24" />
                 <Overlay>
                   <div className="overlay absolute top-0 inset-x-2/4 bg-gray-200 w-8 text-center text-natagora py-1 px-2 -ml-4 mt-1 rounded">
                     <FormattedMessage id="shortcuts.H" />

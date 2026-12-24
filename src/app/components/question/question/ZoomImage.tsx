@@ -1,4 +1,5 @@
 import * as React from 'react';
+import useRestoreFocus from '../../../../hooks/useRestoreFocus';
 import { GoImage, GoX } from 'react-icons/go';
 import { FormattedMessage, useIntl } from 'react-intl';
 
@@ -29,7 +30,6 @@ const ZoomImage = (props: ZoomImageType): React.ReactNode => {
       }
       if (isOpen && event.key === 'Tab') {
         event.preventDefault();
-        ref.current?.querySelector<HTMLElement>('button')?.focus();
       }
     };
 
@@ -42,6 +42,9 @@ const ZoomImage = (props: ZoomImageType): React.ReactNode => {
     };
   }, [isOpen, onClose]);
 
+  // Give the focus back to the element which opened the modal
+  useRestoreFocus(isOpen);
+
   if (!isOpen) return null;
 
   return (
@@ -53,9 +56,9 @@ const ZoomImage = (props: ZoomImageType): React.ReactNode => {
           aria-modal="true"
           aria-labelledby="zoom-image-title"
           aria-describedby="zoom-image-description"
-          className="relative mx-2 my-2 md:mx-12 md:py-0 max-h-[90svh] w-full max-w-screen-lg overflow-auto"
+          className="relative mx-2 my-2 md:mx-12 md:py-0 w-full max-w-screen-lg"
         >
-          <div className="relative bg-white rounded-lg shadow">
+          <div className="relative flex flex-col max-h-[90svh] overflow-hidden bg-white rounded-lg shadow">
             <button
               type="button"
               aria-label={intl.formatMessage({ id: 'aria.close' })}
@@ -63,13 +66,13 @@ const ZoomImage = (props: ZoomImageType): React.ReactNode => {
               className="absolute top-3 end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
               autoFocus
             >
-              <GoX role="presentation" size="24" />
+              <GoX size="24" />
             </button>
 
             <div className="p-4">
               <div className="flex flex-row items-center text-left">
                 <div className="text-2xl pr-4">
-                  <GoImage role="presentation" size="64" />
+                  <GoImage size="64" />
                 </div>
                 <div>
                   <h3
@@ -87,15 +90,15 @@ const ZoomImage = (props: ZoomImageType): React.ReactNode => {
                   </p>
                 </div>
               </div>
+            </div>
 
-              <div className="pt-6">
-                <img
-                  src={url}
-                  alt={intl.formatMessage({ id: 'image.playDetail' })}
-                  title={intl.formatMessage({ id: 'image.playDetail' })}
-                  className={`mx-auto rounded-lg w-full h-auto object-contain transition-all`}
-                />
-              </div>
+            <div className="p-4 overflow-y-auto rounded-lg">
+              <img
+                src={url}
+                alt={intl.formatMessage({ id: 'image.playDetail' })}
+                title={intl.formatMessage({ id: 'image.playDetail' })}
+                className={`mx-auto rounded-lg w-full h-auto object-contain transition-all motion-reduce:transition-none`}
+              />
             </div>
           </div>
         </div>

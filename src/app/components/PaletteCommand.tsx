@@ -1,4 +1,5 @@
 import * as React from 'react';
+import useRestoreFocus from '../../hooks/useRestoreFocus';
 import Fuse from 'fuse.js';
 import {
   GoSearch,
@@ -48,7 +49,7 @@ const PaletteCommand = (): React.ReactNode => {
       {
         name: 'quiz',
         displayName: intl.formatMessage({ id: 'commands.quiz' }),
-        icon: <GoMortarBoard role="presentation" />,
+        icon: <GoMortarBoard />,
         shortcut: [
           isMac ? (
             <>
@@ -67,7 +68,7 @@ const PaletteCommand = (): React.ReactNode => {
       {
         name: 'quiz-settings',
         displayName: intl.formatMessage({ id: 'commands.settings' }),
-        icon: <GoGear role="presentation" />,
+        icon: <GoGear />,
         shortcut: [
           isMac ? (
             <>
@@ -86,14 +87,14 @@ const PaletteCommand = (): React.ReactNode => {
       {
         name: 'shortcuts',
         displayName: intl.formatMessage({ id: 'commands.shortcuts' }),
-        icon: <GoQuestion role="presentation" />,
+        icon: <GoQuestion />,
         shortcut: [intl.formatMessage({ id: 'shortcuts.?' })],
         onClick: () => !!toggleShortcutsMode && toggleShortcutsMode(),
       },
       {
         name: 'feedback',
         displayName: intl.formatMessage({ id: 'commands.feedback' }),
-        icon: <GoMegaphone role="presentation" />,
+        icon: <GoMegaphone />,
         shortcut: [],
         onClick: () => {
           const tab = window.open(FEEDBACK, '_blank', 'noopener,noreferrer');
@@ -103,7 +104,7 @@ const PaletteCommand = (): React.ReactNode => {
       {
         name: 'bug',
         displayName: intl.formatMessage({ id: 'commands.bug' }),
-        icon: <GoBug role="presentation" />,
+        icon: <GoBug />,
         shortcut: [],
         onClick: () => {
           const tab = window.open(
@@ -117,14 +118,14 @@ const PaletteCommand = (): React.ReactNode => {
       {
         name: 'debug',
         displayName: intl.formatMessage({ id: 'commands.debug' }),
-        icon: <GoFileCode role="presentation" />,
+        icon: <GoFileCode />,
         shortcut: [],
         onClick: () => !!toggleDebugMode && toggleDebugMode(),
       },
       {
         name: 'code',
         displayName: intl.formatMessage({ id: 'commands.code' }),
-        icon: <GoCommandPalette role="presentation" />,
+        icon: <GoCommandPalette />,
         shortcut: [],
         onClick: () => {
           const tab = window.open(GITHUB, '_blank', 'noopener,noreferrer');
@@ -212,6 +213,9 @@ const PaletteCommand = (): React.ReactNode => {
     return () => setIndex(0);
   }, [isOpen]);
 
+  // Give the focus back to the element which opened the modal
+  useRestoreFocus(isOpen);
+
   if (!isOpen) return null;
 
   return (
@@ -223,11 +227,10 @@ const PaletteCommand = (): React.ReactNode => {
             role="dialog"
             aria-modal="true"
             aria-label={intl.formatMessage({ id: 'aria.commandPalette' })}
-            className="max-w-xl mx-auto overflow-hidden transition-all transform bg-white divide-y divide-gray-100 shadow-2xl rounded-xl ring-1 ring-black ring-opacity-5"
+            className="max-w-xl mx-auto overflow-hidden transition-all motion-reduce:transition-none transform bg-white divide-y divide-gray-100 shadow-2xl rounded-xl ring-1 ring-black ring-opacity-5"
           >
             <div className="relative bg-gray-50">
               <GoSearch
-                role="presentation"
                 className="pointer-events-none absolute top-3.5 left-4 h-5 w-5 text-gray-400 md"
               />
               <input
@@ -321,13 +324,13 @@ const PaletteCommand = (): React.ReactNode => {
                 <FormattedMessage id="settings.select" />
               </span>
               <kbd className="px-1 py-1 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
-                <GoArrowDown role="presentation" />
+                <GoArrowDown />
                 <span className="sr-only">
                   <FormattedMessage id="shortcuts.arrowDown" />
                 </span>
               </kbd>
               <kbd className="px-1 py-1 mx-1 text-gray-600 border rounded bg-gray-600/5 border-gray-600/5">
-                <GoArrowUp role="presentation" />
+                <GoArrowUp />
                 <span className="sr-only">
                   <FormattedMessage id="shortcuts.arrowUp" />
                 </span>

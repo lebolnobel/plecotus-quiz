@@ -43,15 +43,15 @@ const DebugMode = (): React.ReactNode => {
         <button
           type="button"
           aria-label={intl.formatMessage({ id: 'aria.close' })}
-          className="absolute top-3 end-2.5 text-gray-400 bg-transparent hover:bg-gray-900 hover:text-gray-200 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center focus:outline-none focus:ring-2 focus:ring-gray-400"
+          className="absolute top-3 end-2.5 text-gray-400 bg-transparent hover:bg-gray-900 hover:text-gray-200 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
           autoFocus
           onClick={toggleDebugMode}
         >
-          <GoX role="presentation" size="24" />
+          <GoX size="24" />
         </button>
 
         <div className="my-auto text-2xl">
-          <GoFileCode role="presentation" />
+          <GoFileCode />
         </div>
         <div>
           <div className="text-xl" id="debug-title">
@@ -62,14 +62,14 @@ const DebugMode = (): React.ReactNode => {
               href="https://github.com/lebolnobel/plecotus-quiz/issues"
               rel="noreferrer"
               target="_blank"
-              className="underline decoration-gray-400 hover:decoration-2 hover:text-gray-400 transition duration-400 ease-in-out hover:decoration-inherit inline-flex focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              className="underline decoration-gray-400 hover:decoration-2 hover:text-gray-400 transition motion-reduce:transition-none duration-400 ease-in-out hover:decoration-inherit inline-flex focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               <FormattedMessage id="action.createBug" />
               <span className="sr-only">
                 {' '}
                 (<FormattedMessage id="action.openNewTab" />)
               </span>
-              <GoBug role="presentation" className="ml-2 mt-1" size="18" />
+              <GoBug className="ml-2 mt-1" size="18" />
             </a>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import useRestoreFocus from '../../../hooks/useRestoreFocus';
 import { GoX } from 'react-icons/go';
 import { RiResetLeftLine } from 'react-icons/ri';
 import { FormattedMessage, useIntl } from 'react-intl';
@@ -51,6 +52,9 @@ const ResetConfirmModal = (props: ResetConfirmModalType): React.ReactNode => {
     };
   }, [isOpen, onClose]);
 
+  // Give the focus back to the element which opened the modal
+  useRestoreFocus(isOpen);
+
   if (!isOpen) return null;
 
   return (
@@ -71,13 +75,13 @@ const ResetConfirmModal = (props: ResetConfirmModalType): React.ReactNode => {
               onClick={onClose}
               className="absolute top-3 end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
-              <GoX role="presentation" size="24" />
+              <GoX size="24" />
             </button>
 
             <div className="p-4">
               <div className="flex flex-row items-center text-left">
                 <div className="text-2xl pr-4">
-                  <RiResetLeftLine role="presentation" size="24" />
+                  <RiResetLeftLine size="24" />
                 </div>
                 <h3
                   id="reset-confirm-title"
@@ -109,10 +113,7 @@ const ResetConfirmModal = (props: ResetConfirmModalType): React.ReactNode => {
                   className="px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
                 >
                   <FormattedMessage id="counting.reset" />
-                  <RiResetLeftLine
-                    role="presentation"
-                    className="ml-2 mt-1 inline"
-                  />
+                  <RiResetLeftLine className="ml-2 mt-1 inline" />
                 </button>
               </div>
             </div>

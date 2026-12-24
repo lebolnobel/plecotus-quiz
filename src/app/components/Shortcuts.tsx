@@ -1,4 +1,5 @@
 import * as React from 'react';
+import useRestoreFocus from '../../hooks/useRestoreFocus';
 import {
   GoMortarBoard,
   GoQuestion,
@@ -31,7 +32,7 @@ const Shortcuts = (): React.ReactNode => {
       {
         name: 'quiz',
         displayName: <FormattedMessage id="shortcuts.quiz" />,
-        icon: <GoMortarBoard role="presentation" />,
+        icon: <GoMortarBoard />,
         shortcut: [
           isMac ? (
             <>
@@ -49,7 +50,7 @@ const Shortcuts = (): React.ReactNode => {
       {
         name: 'next-quiz',
         displayName: <FormattedMessage id="shortcuts.next" />,
-        icon: <GoArrowRight role="presentation" />,
+        icon: <GoArrowRight />,
         shortcut: [
           isMac ? (
             <>
@@ -67,7 +68,7 @@ const Shortcuts = (): React.ReactNode => {
       {
         name: 'reset-quiz',
         displayName: <FormattedMessage id="shortcuts.reset" />,
-        icon: <GoMoveToStart role="presentation" />,
+        icon: <GoMoveToStart />,
         shortcut: [
           isMac ? (
             <>
@@ -85,7 +86,7 @@ const Shortcuts = (): React.ReactNode => {
       {
         name: 'full-screen',
         displayName: <FormattedMessage id="shortcuts.fullScreen" />,
-        icon: <GoScreenFull role="presentation" />,
+        icon: <GoScreenFull />,
         shortcut: [
           isMac ? (
             <>
@@ -103,7 +104,7 @@ const Shortcuts = (): React.ReactNode => {
       {
         name: 'quiz-settings',
         displayName: <FormattedMessage id="shortcuts.settings" />,
-        icon: <GoGear role="presentation" />,
+        icon: <GoGear />,
         shortcut: [
           isMac ? (
             <>
@@ -121,7 +122,7 @@ const Shortcuts = (): React.ReactNode => {
       {
         name: 'shortcuts',
         displayName: <FormattedMessage id="shortcuts.shortcuts" />,
-        icon: <GoQuestion role="presentation" />,
+        icon: <GoQuestion />,
         shortcut: [<FormattedMessage key="N" id="shortcuts.?" />],
       },
     ],
@@ -163,6 +164,9 @@ const Shortcuts = (): React.ReactNode => {
     };
   }, [showShortcuts, toggleShortcutsMode]);
 
+  // Give the focus back to the element which opened the modal
+  useRestoreFocus(!!showShortcuts);
+
   if (!showShortcuts) return null;
 
   return (
@@ -175,7 +179,7 @@ const Shortcuts = (): React.ReactNode => {
           aria-labelledby="shortcuts-title"
           className="items-center justify-center shadow-lg max-w-xl w-full"
         >
-          <div className="max-w-xl mx-auto overflow-hidden transition-all transform bg-white divide-y divide-gray-100 shadow-2xl rounded-xl ring-1 ring-black ring-opacity-5">
+          <div className="max-w-xl mx-auto overflow-hidden transition-all motion-reduce:transition-none transform bg-white divide-y divide-gray-100 shadow-2xl rounded-xl ring-1 ring-black ring-opacity-5">
             <button
               type="button"
               aria-label={intl.formatMessage({ id: 'aria.close' })}
@@ -183,12 +187,12 @@ const Shortcuts = (): React.ReactNode => {
               className="absolute top-3 end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
               autoFocus
             >
-              <GoX role="presentation" size="24" className="inline-flex" />
+              <GoX size="24" className="inline-flex" />
             </button>
             <div className="p-4">
               <div className="flex flex-row items-center text-left">
                 <div className="text-2xl pr-4">
-                  <GoQuestion role="presentation" size="24" />
+                  <GoQuestion size="24" />
                 </div>
                 <div>
                   <h3

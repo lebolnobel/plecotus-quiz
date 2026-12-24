@@ -96,7 +96,8 @@
     "speciesInfo": "En savoir plus",
     "increase": "Ajouter un individu",
     "decrease": "Retirer un individu",
-    "countForSpecies": "Nombre d'individus"
+    "countForSpecies": "Nombre d'individus",
+    "editCount": "Modifier le nombre"
   },
   "image": {
     "play": "À vous de jouer !",

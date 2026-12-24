@@ -64,11 +64,12 @@ const Counting = (): React.ReactNode => {
       <div className="mt-8 mb-4 text-center">
         <button
           type="button"
+          aria-haspopup="dialog"
           onClick={() => setIsResetModalOpen(true)}
           className="px-6 py-2 font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
         >
           <FormattedMessage id="counting.reset" />
-          <RiResetLeftLine role="presentation" className="ml-2 mt-1 inline" />
+          <RiResetLeftLine className="ml-2 mt-1 inline" />
         </button>
       </div>
 
