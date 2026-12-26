@@ -16,6 +16,7 @@ const pwaOpt: Partial<VitePWAOptions> = {
     cleanupOutdatedCaches: true,
     skipWaiting: true,
     clientsClaim: true,
+    navigateFallbackDenylist: [/\.(?:xml|txt)(?:\?.*)?$/i], // use for sitemap.xml, llms.txt, robots.txt and more
     globPatterns: ['**/*.{js,css,html,png,jpg,svg,ico,json}'],
     additionalManifestEntries: [
       {

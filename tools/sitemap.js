@@ -25,8 +25,7 @@ const generateSitemap = async () => {
   const links = [
     { url: '/', priority: 1.0 },
     { url: '/quiz', priority: 1.0 },
-    { url: '/count', priority: 0.7 },
-    { url: '/resources', priority: 0.7 },
+    { url: '/counting', priority: 0.7 },
     { url: '/learn', priority: 0.7 },
     { url: '/about', priority: 0.8 },
     ...SP.map((sp) => ({

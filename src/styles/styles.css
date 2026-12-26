@@ -986,10 +986,6 @@ video {
   min-height: 8rem;
 }
 
-.min-h-2 {
-  min-height: 0.5rem;
-}
-
 .w-10 {
   width: 2.5rem;
 }
@@ -2156,10 +2152,6 @@ body {
   box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
 
-.focus\:ring-inset:focus {
-  --tw-ring-inset: inset;
-}
-
 .focus\:ring-natagora\/40:focus {
   --tw-ring-color: rgb(162 178 28 / 0.4);
 }
@@ -2216,6 +2208,17 @@ body {
 }
 
 @media (min-width: 640px) {
+  .sm\:not-sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
   .sm\:absolute {
     position: absolute;
   }

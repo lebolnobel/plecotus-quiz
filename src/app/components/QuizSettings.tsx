@@ -28,7 +28,7 @@ type OptionsType = {
 const Switch = (props: { checked: boolean }): React.ReactNode => (
   <span
     aria-hidden="true"
-    className={`relative inline-flex w-9 h-5 rounded-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all motion-reduce:after:transition-none ${
+    className={`relative shrink-0 inline-flex w-9 h-5 rounded-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all motion-reduce:after:transition-none ${
       props.checked
         ? 'bg-natagora after:translate-x-full rtl:after:-translate-x-full after:border-white'
         : 'bg-gray-200 after:border-gray-300'
@@ -83,19 +83,21 @@ const QuizSettings = (): React.ReactNode => {
         checked: nbChoices === FOUR_CHOICES,
         onClick: () => !!toggleNbChoices && toggleNbChoices(),
       },
-      ...[10, 25, 50].map((nb): OptionsType => ({
-        name: `question-${nb}`,
-        displayName: (
-          <FormattedMessage
-            id="settings.nb"
-            values={{ nb: <strong>{nb}</strong> }}
-          />
-        ),
-        icon: <GoNumber />,
-        role: 'menuitemradio',
-        checked: totalQuestions === nb,
-        onClick: () => !!setQuestions && setQuestions(nb),
-      })),
+      ...[10, 25, 50].map(
+        (nb): OptionsType => ({
+          name: `question-${nb}`,
+          displayName: (
+            <FormattedMessage
+              id="settings.nb"
+              values={{ nb: <strong>{nb}</strong> }}
+            />
+          ),
+          icon: <GoNumber />,
+          role: 'menuitemradio',
+          checked: totalQuestions === nb,
+          onClick: () => !!setQuestions && setQuestions(nb),
+        }),
+      ),
     ],
     [
       display,
@@ -179,9 +181,7 @@ const QuizSettings = (): React.ReactNode => {
             className="max-w-xl mx-auto overflow-hidden transition-all motion-reduce:transition-none transform bg-white divide-y divide-gray-100 shadow-2xl rounded-xl ring-1 ring-black ring-opacity-5"
           >
             <div className="relative bg-gray-50">
-              <GoGear
-                className="pointer-events-none absolute top-3.5 left-4 h-5 w-5 text-gray-400"
-              />
+              <GoGear className="pointer-events-none absolute top-3.5 left-4 h-5 w-5 text-gray-400" />
               <h3
                 id="settings-title"
                 className="flex items-center h-12 pl-11 pr-12 text-gray-800"

@@ -59,7 +59,7 @@ const PlecotusQuiz = (props: PlecotusQuizType): React.ReactNode => {
     <section className="mx-auto block">
       <div className="flex text-base justify-between mb-3">
         <div>
-          <h2 className="text-slate-500 uppercase hidden sm:block">
+          <h2 className="text-slate-500 uppercase sr-only sm:not-sr-only">
             <FormattedMessage id="quiz.title" />
           </h2>
 
