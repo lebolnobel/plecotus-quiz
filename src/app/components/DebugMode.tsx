@@ -60,9 +60,9 @@ const DebugMode = (): React.ReactNode => {
           <div className="text-base inline-flex">
             <a
               href="https://github.com/lebolnobel/plecotus-quiz/issues"
-              rel="noreferrer"
-              target="_blank"
               className="underline decoration-gray-400 hover:decoration-2 hover:text-gray-400 transition motion-reduce:transition-none duration-400 ease-in-out hover:decoration-inherit inline-flex focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <FormattedMessage id="action.createBug" />
               <span className="sr-only">

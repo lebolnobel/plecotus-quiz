@@ -47,7 +47,7 @@
     "kesako": "Kesako ?",
     "kesakoParagraph1": "Ce quiz va générer 10 questions aléatoires (ou plus en changeant les paramètres). Identifiez les espèces afin d'engranger des points. La base de données contient de nombreuses images pour garantir une expérience variée à chaque session. N'hésitez pas à rejouer à plusieurs reprises pour afiner votre œil en vue des recensements hivernaux, en Belgique.",
     "kesakoParagraph2": "L'application peut être installée sur votre téléphone ou votre ordinateur.",
-    "kesakoParagraph3": "Cette application a été créée par {author} dans le cadre du travail de fin d'étude de la formation {plecotus} 2024, dispensée par {natagora}. Son code source est disponible sur {github}. Vous pouvez également lire mon {rapport}.",
+    "kesakoParagraph3": "Cette application a été créée par {author} dans le cadre du travail de fin d'étude de la formation {plecotus} 2024, dispensée par {natagora}. Son code source est disponible sur {github} où vous pourrez contribuer au projet, corriger une erreur ou suggérer une amélioration. Vous pouvez également lire mon {rapport}.",
     "kesakoParagraph4": "Son objectif est de permettre à quiconque de travailler l'identification des espèces de chauves-souris en hiver. Les réponses sont basées sur le Mémo de détermination. Ce doument, que vous pouvez télécharger dans la rubrique {resources}, vous permettra de revoir l'ensemble des critères nécessaires à l'identification. N'hésitez pas à le garder sous la main, surtout si vous débutez.",
     "kesakoParagraph5": "Vous pouvez contribuer à cette application en remontant vos {feedback} d'utilisation. Il est à noter que les images ont été vérifiées par des experts, le risque d’erreur d’identification est donc très faible, mais possible. Vous pouvez remonter les éventuels soucis grâce aux boutons sous les images de chaque question.",
     "thanks": "Remerciements",
@@ -211,7 +211,11 @@
   },
   "links": {
     "github": "Github, plecotus-quiz",
-    "feedback": "Feedbacks"
+    "feedback": "Feedbacks",
+    "privacy": "Vie privée & RGPD (en)",
+    "accessibility": "Déclaration d'accessibilité (en)",
+    "legal": "Mentions légales (en)",
+    "licence": "Licence (en)"
   },
   "natagora": {
     "natagora": "Natagora",

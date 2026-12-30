@@ -82,10 +82,10 @@ const Learn = (): React.ReactNode => {
                     <div className="flex-auto flex space-x-4">
                       <a
                         href={MEMO}
+                        title={intl.formatMessage({ id: 'resources.memo' })}
                         className="px-6 py-2 font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow focus:outline-none focus:ring-2 focus:ring-natagora/40"
                         target="_blank"
                         rel="noopener noreferrer"
-                        title={intl.formatMessage({ id: 'resources.memo' })}
                       >
                         <FormattedMessage id="resources.memo" />
                         <span className="sr-only">
@@ -96,9 +96,8 @@ const Learn = (): React.ReactNode => {
                     </div>
                   </div>
                 </div>
-                <figure
-                  className="hidden sm:block sm:col-span-3 text-center mx-auto w-full"
-                >
+
+                <figure className="hidden sm:block sm:col-span-3 text-center mx-auto w-full">
                   <img
                     src="./assets/img/resources/memo.png"
                     alt={intl.formatMessage({ id: 'action.memo' })}

@@ -211,7 +211,11 @@
   },
   "links": {
     "github": "Github, plecotus-quiz",
-    "feedback": "Feedback"
+    "feedback": "Feedbacks",
+    "privacy": "Privacy & AVG (en)",
+    "accessibility": "Toegankelijkheidsverklaring (en)",
+    "legal": "Wettelijke vermeldingen (en)",
+    "licence": "Licence (en)"
   },
   "natagora": {
     "natagora": "Natagora",

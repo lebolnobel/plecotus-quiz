@@ -21,14 +21,11 @@ module.exports = {
   plugins: ['react-refresh', '@typescript-eslint', 'jsx-a11y'],
   rules: {
     'react/no-unescaped-entities': 0,
-    // Disabling accessibility rules for now, as they may require additional handling in the codebase.
+    // Accessibility rules
     'jsx-a11y/no-static-element-interactions': 0,
     'jsx-a11y/click-events-have-key-events': 0,
-    'jsx-a11y/no-noninteractive-tabindex': 0,
     'jsx-a11y/no-autofocus': 0,
-    'jsx-a11y/label-has-associated-control': 0,
     'jsx-a11y/no-noninteractive-element-interactions': 0,
-    'jsx-a11y/no-redundant-roles': 0,
   },
   parserOptions: {
     ecmaVersion: 'latest',
